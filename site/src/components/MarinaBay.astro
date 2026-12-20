@@ -3,23 +3,7 @@
 const towers = [[165, 125], [246, 119], [327, 113]];
 const skyline = [[7, 26], [22, 42], [44, 61], [61, 53], [87, 31], [102, 38], [389, 32], [412, 56], [443, 40], [471, 80], [500, 49], [523, 64]];
 ---
-<svg viewBox="0 0 560 380" aria-hidden="true" fill="none">
-  <defs>
-    <pattern id="bay-dots" width="12" height="12" patternUnits="userSpaceOnUse">
-      <circle cx="6" cy="6" r=".85" fill="#4d4840"/>
-    </pattern>
-    <pattern id="bay-windows" width="6" height="8" patternUnits="userSpaceOnUse">
-      <path d="M2 2v3" stroke="#a39c90"/>
-    </pattern>
-    <clipPath id="bay-sun"><circle cx="281" cy="177" r="144"/></clipPath>
-  </defs>
-  <path fill="url(#bay-dots)" d="M0 15h560v300H0z"/>
-  <g clip-path="url(#bay-sun)">
-    <path fill="#ff5a1f" d="M120 20h320v300H120z"/>
-    {Array.from({length: 25}, (_, i) => (
-      <path d={`M120 ${133 + i * 7}h320`} stroke="#121212" stroke-width={.5 + i * .25}/>
-    ))}
-  </g>
+<g>
   <g stroke="#a39c90" stroke-width="1.2">
     <!-- Singapore Flyer -->
     <g transform="translate(445 211)">
@@ -61,12 +45,4 @@ const skyline = [[7, 26], [22, 42], [44, 61], [61, 53], [87, 31], [102, 38], [38
     <path d="M84 304 90 281 60 252 96 266 91 231 117 260 153 237 142 265 172 259 127 292 130 304Z"/>
     <path d="M60 252Q83 293 120 293L96 266ZM91 231Q92 272 120 293L117 260ZM153 237Q127 271 120 293L142 265ZM172 259Q137 279 120 293"/>
   </g>
-  <path fill="var(--ink)" d="M0 304h560v76H0z"/>
-  <path d="M0 304H560" stroke="#ede9e1" stroke-width="2"/>
-  <path stroke="#a39c90" d="M15 313h62m13 0h110m118 0h94m22 0h109M73 320h91m210 0h98M23 327h64m32 0h69m150 0h66m56 0h52M82 336h41m290 0h39"/>
-  <path stroke="#ff5a1f" stroke-width="2" d="M215 313h84m-122 7h186m-162 7h53m9 0h65m-183 9h90m13 0h140m-187 8h112m8 0h31m-119 9h68m-46 8h22"/>
-</svg>
-<style>
-  svg { width: 100%; padding: 0 5% 0 0; }
-  @media (max-width: 800px) { svg { max-width: 31rem; margin: .75rem auto 0; padding: 0 4%; } }
-</style>
+</g>

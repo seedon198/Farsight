@@ -1,0 +1,71 @@
+---
+// Harbourfront, seen from the islands.
+const blocks = [
+  [7, 34, 25], [27, 63, 23], [48, 49, 30], [70, 93, 24],
+  [91, 82, 26], [120, 57, 21], [146, 70, 20], [166, 41, 26],
+  [239, 75, 29], [279, 119, 24], [335, 99, 21], [377, 85, 23],
+  [421, 89, 26], [447, 57, 28], [470, 73, 26], [492, 43, 23],
+  [512, 53, 19], [528, 26, 19],
+];
+---
+<g stroke-linejoin="round" fill="var(--ink)">
+  <g stroke="#a39c90" stroke-width="1.2">
+    {blocks.map(([x, h, w]) => (
+      <g transform={`translate(${x} ${304-h})`}>
+        <path d="M5 0v-5h9v5"/>
+        <rect width={w} height={h}/>
+        <rect width={w} height={h} fill="url(#toronto-windows)"/>
+      </g>
+    ))}
+  </g>
+
+  <g stroke="#ede9e1">
+    <!-- CN Tower, from the mast and SkyPod down to the flared concrete legs. -->
+    <g transform="translate(214 0)">
+      <path d="M0 17V35" stroke-width="1.8"/>
+      <path d="M-1 33H1L3 71H-3Z M-4 75H4L6 116H-6Z" stroke-width="1.6"/>
+      <path d="M-2 48H2M-2 57H2M-3 64H3M-8 70H8V74L4 80H-4L-8 74Z"/>
+      <path d="M-4 87H4M-4 95H4M-5 103H5"/>
+      <path d="M-7 135Q-8 215-23 305H23Q8 215 7 135Z" stroke-width="1.8"/>
+      <path d="M-3 139Q-3 250-10 305M3 139Q3 250 10 305M0 140V305"/>
+      <path d="M-8 111H8L19 115 22 124 17 133 8 141H-8L-17 133-22 124-19 115Z" stroke-width="1.8"/>
+      <path d="M-19 116H19M-21 121H21M-18 130H18M-15 135H15"/>
+      <path d="M-23 124H23" stroke-width="2.5"/>
+      {[-15,-9,-3,3,9,15].map(x => <path d={`M${x} 116v5`}/>)}
+    </g>
+
+    <!-- Financial District -->
+    <path d="M260 304V174L286 166 299 172V304Z"/>
+    <path d="M260 304V174L286 166V304Z" fill="url(#toronto-windows)"/>
+    <path d="M291 173V304M295 175V304M266 172V162M277 168V152"/>
+    <path d="M303 304V133H336L347 140V304Z" stroke-width="1.5"/>
+    <path d="M303 304V133H336V304Z" fill="url(#toronto-windows)"/>
+    <path d="M308 133V127H331V133M313 127V108M319 127V119M341 138V304"/>
+    {[145,186,227].map(y => <path d={`M303 ${y}h33l11 6`} stroke-width="2"/>)}
+    <path d="M351 304V166L357 162V157L363 153V147L377 140 391 149V304Z" stroke-width="1.5"/>
+    <path d="M357 162V304M363 153V304M370 150V304M377 140V304"/>
+    <path d="M377 140L391 149V304H377Z" fill="url(#toronto-windows)"/>
+    <path d="M401 304V187H406V177H411V171H415V181H424V191H430V304Z"/>
+    <path d="M413 171V142M408 192V304M416 192V304M424 192V304"/>
+
+    <!-- Stepped towers along the lake -->
+    <path d="M235 304V248H242V238H265V248H272V304Z"/>
+    <path d="M242 248H265V304H242Z" fill="url(#toronto-windows)"/>
+    <path d="M284 304V224L299 215 315 224V304Z"/>
+    <path d="M299 215V304H284V224Z" fill="url(#toronto-windows)"/>
+    <path d="M325 304V255H335V246H345V232H353V246H363V255H374V304Z"/>
+    <path d="M325 262H374V304H325Z" fill="url(#toronto-windows)"/>
+    <path d="M388 304V242L407 232 422 242V304Z"/>
+    <path d="M388 242L407 232V304H388Z" fill="url(#toronto-windows)"/>
+    <path d="M445 304V206H470V304Z"/>
+    {Array.from({length: 12}, (_, i) => <path d={`M445 ${211 + i*7}h25`}/>)}
+    <path d="M451 206V304M465 206V304M449 206V200H466V206"/>
+
+    <!-- Rogers Centre's segmented retractable roof -->
+    <path d="M41 305V282C62 215 178 211 204 280V305Z" stroke-width="1.8"/>
+    <path d="M41 282Q122 264 204 280M55 279Q73 244 109 231M78 276Q92 237 120 230M122 273Q135 231 122 230M164 275Q164 242 133 231M188 278Q175 242 145 232" fill="none"/>
+    <path d="M34 304V285Q120 263 209 283V304Z" stroke-width="1.5"/>
+    <path d="M35 292Q122 270 208 290V304H35Z" fill="url(#toronto-windows)"/>
+    <path d="M56 280V304M88 276V304M121 274V304M155 275V304M185 279V304" stroke-width="2"/>
+  </g>
+</g>

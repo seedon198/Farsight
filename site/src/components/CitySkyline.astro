@@ -1,0 +1,49 @@
+---
+import MarinaBay from './MarinaBay.astro';
+import LasVegas from './LasVegas.astro';
+import Toronto from './Toronto.astro';
+
+const landmarks = { bay: MarinaBay, vegas: LasVegas, toronto: Toronto };
+interface Props {
+  city: keyof typeof landmarks;
+}
+const { city } = Astro.props;
+const Landmarks = landmarks[city];
+---
+<svg viewBox="0 0 560 380" aria-hidden="true" fill="none">
+  <defs>
+    <pattern id={`${city}-dots`} width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r=".85" fill="#4d4840"/>
+    </pattern>
+    <pattern id={`${city}-windows`} width="6" height="8" patternUnits="userSpaceOnUse">
+      <path d="M2 2v3" stroke="#a39c90"/>
+    </pattern>
+    <clipPath id={`${city}-sun`}><circle cx="281" cy="177" r="144"/></clipPath>
+  </defs>
+  <path fill={`url(#${city}-dots)`} d="M0 15h560v300H0z"/>
+  <g clip-path={`url(#${city}-sun)`}>
+    <path fill="#ff5a1f" d="M120 20h320v300H120z"/>
+    {Array.from({length: 25}, (_, i) => (
+      <path d={`M120 ${133 + i * 7}h320`} stroke="#121212" stroke-width={.5 + i * .25}/>
+    ))}
+  </g>
+  <Landmarks />
+  <path fill="var(--ink)" d="M0 304h560v76H0z"/>
+  <path d="M0 304H560" stroke="#ede9e1" stroke-width="2"/>
+  {city === 'vegas' ? (
+    <g>
+      <!-- Light trails along the Strip -->
+      <path stroke="#a39c90" d="M15 314h125l17 4h47m164 0h48l18-4h109M74 326h64m268 0h76M89 338h29m304 0h29"/>
+      <path stroke="#ff5a1f" stroke-width="2" d="M157 314h101l-98 26H92m309-26h-99l98 26h68M266 321l-85 33m113-33 85 33M280 315v6m0 7v10m0 8v15"/>
+    </g>
+  ) : (
+    <g>
+      <path stroke="#a39c90" d="M15 313h62m13 0h110m118 0h94m22 0h109M73 320h91m210 0h98M23 327h64m32 0h69m150 0h66m56 0h52M82 336h41m290 0h39"/>
+      <path stroke="#ff5a1f" stroke-width="2" d="M215 313h84m-122 7h186m-162 7h53m9 0h65m-183 9h90m13 0h140m-187 8h112m8 0h31m-119 9h68m-46 8h22"/>
+    </g>
+  )}
+</svg>
+<style>
+  svg { width: 100%; padding: 0 5% 0 0; }
+  @media (max-width: 800px) { svg { max-width: 31rem; margin: .75rem auto 0; padding: 0 4%; } }
+</style>

@@ -1,0 +1,97 @@
+---
+const skyline = [[7, 37], [25, 58], [48, 75], [81, 49], [138, 76], [167, 54], [231, 67], [253, 94], [272, 82], [362, 44], [386, 79], [418, 56], [500, 77], [523, 42]];
+const welcome = [
+  'M-4-3 -2 3 0-1 2 3 4-3',
+  'M2-3H-2V3H2M-2 0H1',
+  'M-2-3V3H2',
+  'M2-2Q-3-5-3 0T2 2',
+  'M0-3a2.5 3 0 1 1 0 6 2.5 3 0 1 1 0-6',
+  'M-3 3V-3L0 1 3-3V3',
+  'M2-3H-2V3H2M-2 0H1',
+];
+---
+<g>
+  <g stroke="#a39c90" stroke-width="1.2">
+    <!-- High Roller, with its round observation pods -->
+    <g transform="translate(431 195)">
+      <circle r="67"/>
+      <circle r="64"/>
+      {Array.from({length: 28}, (_, i) => (
+        <g transform={`rotate(${i * 360 / 28})`}>
+          <path d="M-6 0 0-64 6 0" stroke-width=".55"/>
+          <circle cy="-69" r="3.5" fill="var(--ink)"/>
+        </g>
+      ))}
+      <path d="M-44 110 0 0 41 110M-35 110 0 0 32 110" stroke-width="2.5"/>
+      <circle r="7" fill="var(--ink)"/>
+      <circle r="3"/>
+    </g>
+    {skyline.map(([x,h]) => (
+      <g transform={`translate(${x} ${304-h})`} fill="var(--ink)">
+        <path d="M6 0v-9"/>
+        <rect width="24" height={h}/>
+        <rect width="24" height={h} fill="url(#vegas-windows)"/>
+      </g>
+    ))}
+    <!-- Sweeping hotel facades -->
+    <g fill="var(--ink)">
+      <path d="M92 304V158Q139 171 176 143V304Z"/>
+      <path d="M92 158V153Q139 166 176 138V143Q139 171 92 158ZM169 148V304"/>
+      {Array.from({length: 17}, (_, i) => (
+        <path transform={`translate(0 ${i * 7})`} d="M92 164Q139 177 169 154" fill="none" stroke-width=".8"/>
+      ))}
+      <path d="M446 304V195L459 188 507 203V304Z"/>
+      <path d="M459 188V304H446V195Z" fill="url(#vegas-windows)"/>
+      {Array.from({length: 15}, (_, i) => (
+        <path d={`M459 ${193 + i * 7}l48 15`} stroke-width=".8"/>
+      ))}
+    </g>
+  </g>
+
+  <g stroke="#ede9e1" stroke-linejoin="round" fill="var(--ink)">
+    <!-- The STRAT -->
+    <g transform="translate(211 0)">
+      <path d="M-34 304-8 135H8L34 304H23L5 195H-5L-23 304Z" stroke-width="1.5"/>
+      <path d="M-6 304-4 132H4L6 304Z"/>
+      <path d="M-10 164H10M-11 170H11M-12 176H12M-13 182H13M-14 188H14"/>
+      <path d="M-4 82-1 47H1L4 82ZM0 47V35M-5 61H5M-6 71H6"/>
+      <path d="M-13 92V83H13V92M-23 100V93H23V100M-29 101V96H29V101"/>
+      <path d="M-35 101H35L29 113H25L9 142H-9L-25 113H-29Z" stroke-width="1.6"/>
+      <path d="M-33 105H33M-29 113H29M-22 119H22M-18 126H18M-13 134H13"/>
+      {Array.from({length: 9}, (_, i) => (
+        <path d={`M${(i-4)*7} 105l${4-i} 8`} stroke-width=".8"/>
+      ))}
+    </g>
+
+    <!-- Luxor and its light beam -->
+    <path d="M311 164 309 83H315L313 164Z" fill="#ede9e1" stroke="none"/>
+    <path d="M309 79H315M309 75H315M309 71H315M309 67H315" stroke-width="1.3"/>
+    <path d="M197 305 312 163 458 305Z" stroke-width="1.8"/>
+    <path d="M197 305 312 163 283 305Z" fill="url(#vegas-windows)"/>
+    {Array.from({length: 17}, (_, i) => (
+      <path d={`M${312-(i+1)*1.6} ${163+(i+1)*7.8}h${(i+1)*9.6}`} stroke-width=".8"/>
+    ))}
+    <path d="M283 305 312 163 447 305M205 305 312 163" fill="none"/>
+    <path d="M289 304 307 286H350L369 304ZM310 304V292H323V304M334 304V292H347V304"/>
+
+    <!-- Welcome sign, with outlined lettering for small screens -->
+    <path d="M90 305V185H151V305H145V191H96V305Z"/>
+    <path d="M76 157 80 180 96 170 85 185 111 188 85 192 96 208 80 197 76 221 72 197 56 208 67 192 41 188 67 185 56 170 72 180Z" stroke-width="1.4"/>
+    <path d="M29 239Q22 234 31 230L113 201Q120 198 127 201L209 230Q218 234 211 239L127 284Q120 288 113 284Z" stroke-width="2"/>
+    <path d="M31 235 120 204 209 235 120 283Z" stroke-dasharray=".5 4" stroke-linecap="round" stroke-width="1.7"/>
+    {welcome.map((letter, i) => (
+      <g transform={`translate(${75 + i * 15} 211)`}>
+        <circle r="7.3"/>
+        <path d={letter} fill="none" stroke-width="1.5"/>
+      </g>
+    ))}
+    <g fill="none">
+      <!-- to Fabulous -->
+      <path transform="translate(93 221) skewX(-19)" stroke-width="1.2" stroke-linecap="round" d="M2 1V8Q2 10 4 8M0 4H4M8 4Q5 4 5 7T7 9Q10 9 10 5T8 4L12 4M15 9V0M13 1 21 0M14 4H19M24 5Q21 2 20 7T24 6V9L26 8M27 0V8Q31 11 31 5Q30 3 27 6M33 4V8Q33 11 37 6V4M37 6V9L40 7M40 0V8Q40 10 42 8M45 4Q42 4 42 7T44 9Q47 9 47 5T45 4L49 4V8Q49 11 53 6V4M53 6V9L56 7Q60 10 60 7L57 5Q57 3 60 4"/>
+      <!-- LAS VEGAS -->
+      <path transform="translate(8.4 -1) scale(.93 1)" stroke-width="3.6" d="M60 233V248H69M72 250 77 234H79L84 250M74 244H82M98 236Q88 231 88 237C88 242 98 240 98 245Q98 251 87 247M109 233 114 248H116L121 233M136 235H126V248H136M126 241H134M152 236Q140 230 140 242Q140 252 151 247V242H146M155 250 160 234H162L167 250M157 244H165M181 236Q171 231 171 237C171 242 181 240 181 245Q181 251 170 247"/>
+      <!-- NEVADA -->
+      <path stroke-width="1.5" d="M95 263V256L100 263V256M109 256H105V263H109M105 259H108M113 256 115.5 263 118 256M121 263 124 256 127 263M122 261H126M131 263V256Q137 256 136 260Q136 263 131 263M140 263 143 256 146 263M141 261H145"/>
+    </g>
+  </g>
+</g>
