@@ -26,16 +26,14 @@ def web(
     demo: bool = typer.Option(
         False,
         "--demo",
-        help="Offline demo mode: replay a pre-captured scan instead of "
-        "hitting the network. Use when the venue network can't be "
-        "trusted for a live scan.",
+        help="Replay local data offline. The bundled demo uses synthetic "
+        "results and screenshots.",
     ),
     fixture: Optional[Path] = typer.Option(
         None,
         "--fixture",
-        help="Path to a captured demo fixture (default: the bundled "
-        "example.com fixture). See scripts/capture_demo_fixture.py "
-        "to record your own.",
+        help="Path to a JSON file for --demo. Defaults to the synthetic "
+        "example.com dataset.",
     ),
     verbose: bool = typer.Option(
         False,

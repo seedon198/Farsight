@@ -12,7 +12,7 @@ Farsight helps security teams review their public attack surface. It brings doma
 
 ## Try the offline demo
 
-Explore a recorded assessment of `example.com` without API keys or a live scan. From a fresh checkout, use Python 3.11.5 or later in a virtual environment.
+Explore a fictional assessment of `example.com` with synthetic results and screenshots. The demo needs no API keys or live scan. From a fresh checkout, use Python 3.11.5 or later in a virtual environment.
 
 ```bash
 git clone https://github.com/seedon198/Farsight.git
@@ -25,7 +25,7 @@ python -m farsight web --demo
 
 On Windows, create the environment with `py -m venv .venv` and activate it in PowerShell with `.\.venv\Scripts\Activate.ps1`. Run the last two commands with `python`.
 
-Open [the local dashboard](http://127.0.0.1:8000/), check for the **Demo mode** banner and select **Start Scan** to replay the recording. Watch the graph populate, compare lookalike domains and download the Markdown report. The dashboard has no authentication. Keep it on loopback.
+Open [the local dashboard](http://127.0.0.1:8000/), check for the **Demo mode** banner and select **Start Scan** to run the offline demo. Watch the graph populate, compare lookalike domains and download the Markdown report. The dashboard has no authentication. Keep it on loopback.
 
 [![The Farsight dashboard graph connects a domain to its subdomains and lookalikes](https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-graph.png)](https://farsight.click/docs/web-ui/)
 

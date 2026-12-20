@@ -9,7 +9,7 @@ Use `farsight --help` to check the commands in your installed version. These tab
 
 ## `farsight scan`
 
-Live assessments can send traffic to hosts. Only assess systems you own or have explicit permission to test. For a recorded walkthrough, see [demo mode](/docs/web-ui/#demo-mode).
+Live assessments can send traffic to hosts. Only assess systems you own or have explicit permission to test. For an offline walkthrough, see [demo mode](/docs/web-ui/#demo-mode).
 
 <div class="cast-player" data-src="/assets/docs/casts/scan-help.cast" data-cols="84" data-rows="30"></div>
 
@@ -54,7 +54,7 @@ The [dashboard](/docs/web-ui/) requires optional dependencies. If these are miss
 | `--port`, `-p` | `8000` | Local port |
 | `--open-browser` / `--no-browser` | Open | Launch the browser automatically or leave it closed |
 | `--demo` | `false` | Replay a recording in the dashboard |
-| `--fixture` | Bundled `example.com` recording | Path to a saved JSON recording for demo mode |
+| `--fixture` | Synthetic `example.com` data | Path to a saved JSON recording for demo mode |
 | `--verbose`, `-v` | `false` | Show additional progress logs in the terminal |
 
 ```bash

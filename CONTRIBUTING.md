@@ -28,7 +28,7 @@ python -m pytest tests/ -v
 
 Run `ruff format farsight/ tests/` to apply formatting or `pre-commit install` to enable the repository hooks.
 
-For dashboard or report changes, use `python -m farsight web --demo` to check the bundled recording in your browser. The dashboard and replay share the event types in `farsight/web/events.py`. Verify progress, report rendering and any affected downloads. See the [report guide](https://farsight.click/docs/reports/) for optional PDF dependencies.
+For dashboard or report changes, use `python -m farsight web --demo` to check the synthetic example in your browser. The dashboard and replay share the event types in `farsight/web/events.py`. Verify progress, report rendering and any affected downloads. See the [report guide](https://farsight.click/docs/reports/) for optional PDF dependencies.
 
 ## Website and documentation
 
@@ -44,7 +44,7 @@ Check your changes on narrow and wide screens, then stop the development server 
 
 ## Submit a change
 
-Explain what changed, why and how you tested it. Include screenshots for visual changes where useful. Remove API keys, personal data, private domains and assessment results from logs, recordings, screenshots and fixtures.
+Explain what changed, why and how you tested it. Include screenshots for visual changes where useful. Remove API keys, personal data, private domains and assessment results from logs, recordings, screenshots and fixtures. Keep real assessments out of the bundled demo. Use reserved domains, documentation IP addresses and fictional pages. Strip location and camera metadata from public images and keep attribution in the page text.
 
 For bugs, [open an issue](https://github.com/seedon198/Farsight/issues/new/choose) with the steps to reproduce, operating system, installation method and version. Report vulnerabilities [privately](.github/SECURITY.md).
 

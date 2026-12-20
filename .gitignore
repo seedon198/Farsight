@@ -61,6 +61,14 @@ Thumbs.db
 # Reports
 /reports/
 report.md
+report.pdf
+
+# Keep local captures out of source releases. Bundle only the synthetic demo.
+/farsight/web/fixtures/demo_scan_*.json
+!/farsight/web/fixtures/demo_scan_example.com.json
+/farsight/web/fixtures/screenshots/*.png
+!/farsight/web/fixtures/screenshots/example.com.png
+!/farsight/web/fixtures/screenshots/*.test.png
 
 # Local planning artifacts (specs/plans) - not for upstream
 docs/superpowers/

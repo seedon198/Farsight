@@ -1,6 +1,6 @@
 ---
 title: Getting Started
-description: Explore a recorded assessment in the dashboard or install the released CLI.
+description: Explore a fictional assessment in the dashboard or install the released CLI.
 section: Start Here
 order: 1
 ---
@@ -15,7 +15,7 @@ Use Python 3.11.5 or later and a virtual environment. Choose the source checkout
 
 ## Try the offline demo
 
-The source checkout includes a recorded `example.com` assessment and screenshots. Once the dependencies are installed, the demo can replay the recording without API keys or a live assessment.
+The source checkout includes a fictional `example.com` assessment. Its results and screenshots are synthetic. Once you install the dependencies, you can run the demo offline without API keys.
 
 ### macOS and Linux
 
@@ -44,9 +44,9 @@ python -m pip install -r requirements-web.txt
 python -m farsight web --demo
 ```
 
-1. Open [the dashboard](http://127.0.0.1:8000/) and confirm the **Demo mode** banner is visible. The recording sets the domain automatically.
+1. Open [the dashboard](http://127.0.0.1:8000/) and confirm the **Demo mode** banner is visible. The demo sets the domain automatically.
 2. Select **Start Scan** to replay the six modules. Watch the graph and summary counts update.
-3. Select a card in Typosquat Watch to compare recorded screenshots. Download the [Markdown report](/docs/reports/) once the replay finishes.
+3. Select a card in Typosquat Watch to compare the sample pages. Download the [Markdown report](/docs/reports/) once the replay finishes.
 
 The [dashboard](/docs/web-ui/) has no authentication. Keep it on loopback. Stop the server with `Ctrl+C`.
 

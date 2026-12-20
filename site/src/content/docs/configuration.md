@@ -5,7 +5,7 @@ section: Reference
 order: 3
 ---
 
-Farsight works without API keys. The [offline demo](/docs/getting-started/#try-the-offline-demo) uses a recording and requires no provider accounts.
+Farsight works without API keys. The [offline demo](/docs/getting-started/#try-the-offline-demo) uses synthetic data and requires no provider accounts.
 
 ## .env loading
 

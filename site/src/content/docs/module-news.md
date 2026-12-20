@@ -15,11 +15,11 @@ The [report](/docs/reports/) lists titles, dates, snippets and links. The module
 
 If the `gnews` library is missing, the fallback can generate up to five **fictional articles** with template titles and randomized dates. The dashboard displays a warning if the library is unavailable. Ignore placeholder news and any conclusions based on it. Check the original publisher when reviewing acquisition records.
 
-The offline demo contains a saved snapshot. Its dates and headlines describe the recording, regardless of when you replay it.
+The offline demo uses six fictional articles with fixed dates and headlines.
 
 ## Output shape
 
-This excerpt from the [bundled recording](/docs/web-ui/#demo-mode) shows the coverage period and returned article count.
+This excerpt from the [synthetic demo](/docs/web-ui/#demo-mode) shows the coverage period and returned article count.
 
 ```json
 {

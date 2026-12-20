@@ -26,7 +26,7 @@ Both paths use `ReportWriter.generate_report()` in `farsight/modules/report_writ
 
 In the [offline demo](/docs/getting-started/#try-the-offline-demo), `farsight/web/replay.py` reads a saved JSON recording. The bundled example lives in `farsight/web/fixtures/demo_scan_example.com.json`. Replay uses the dashboard's event types, summary functions and report writer. The browser displays a **Demo mode** banner and locks the recorded domain.
 
-The bundled recording contains results for all six modules. Screenshot comparisons use images in `farsight/web/fixtures/screenshots/`. If an image is absent, the dashboard reports that it is unavailable. A replay never requests a fresh screenshot from the recorded site.
+The bundled example contains synthetic results for all six modules. Screenshot comparisons use images in `farsight/web/fixtures/screenshots/`. If an image is absent, the dashboard reports that it is unavailable. A replay never requests a fresh screenshot from a live site.
 
 ## Concurrency and safety
 

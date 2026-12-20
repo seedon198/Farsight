@@ -11,6 +11,7 @@ All notable changes to this project are documented here. Format loosely follows 
 - A documentation site at [farsight.click/docs](https://farsight.click/docs/) and a [Farsight brand kit](https://github.com/HexGuard-Security/farsight-brand).
 
 ### Changed
+- Replaced the offline demo’s captured results and website screenshots with synthetic examples.
 - Updated the project identity across the website, dashboard, reports and README.
 - Raised the minimum Python version for source installations to 3.11.5 to support patched dependencies. The published 2.0.0 release is unchanged.
 - Bundled dashboard fonts for offline use and removed the unused ReportLab dependency.

@@ -29,13 +29,13 @@ A subdomain sits under the assessed domain, such as `www.example.com` under `exa
 
 ## Output shape
 
-This excerpt from the [bundled recording](/docs/web-ui/#demo-mode) shows how Farsight separates those counts.
+This excerpt from the [synthetic demo](/docs/web-ui/#demo-mode) shows how Farsight separates those counts.
 
 ```json
 {
   "target_domain": "example.com",
-  "total_related_domains": 0,
-  "total_subdomains": 1,
+  "total_related_domains": 2,
+  "total_subdomains": 4,
   "total_acquisitions": 0
 }
 ```

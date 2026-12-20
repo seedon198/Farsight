@@ -33,13 +33,13 @@ A close spelling match can appear below the configured score threshold. Use the 
 
 ## Output shape
 
-This excerpt from the [bundled recording](/docs/web-ui/#demo-mode) illustrates why the number of generated names, the active count and the number of visible cards can differ.
+This excerpt from the [synthetic demo](/docs/web-ui/#demo-mode) illustrates why the number of generated names, the active count and the number of visible cards can differ.
 
 ```json
 {
   "target_domain": "example.com",
-  "total_generated": 1971,
-  "total_active": 84,
+  "total_generated": 128,
+  "total_active": 8,
   "similarity_threshold": 80
 }
 ```

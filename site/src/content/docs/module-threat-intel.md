@@ -31,15 +31,15 @@ The local IntelX cache can reuse earlier results for six hours by default. The [
 
 ## Output shape
 
-This excerpt from the [bundled recording](/docs/web-ui/#demo-mode) shows separate counters for each category.
+This excerpt from the [synthetic demo](/docs/web-ui/#demo-mode) shows separate counters for each category.
 
 ```json
 {
   "target_domain": "example.com",
-  "total_leaks": 0,
-  "total_dark_web": 0,
+  "total_leaks": 2,
+  "total_dark_web": 1,
   "total_credentials": 0,
-  "total_intelx_phonebook": 0
+  "total_intelx_phonebook": 2
 }
 ```
 

@@ -1,35 +1,46 @@
 {
   "domain": "example.com",
   "depth": 1,
+  "synthetic": true,
   "results": {
     "org": {
       "target_domain": "example.com",
       "whois": {
         "domain": "example.com",
-        "registrar": "RESERVED-Internet Assigned Numbers Authority",
-        "creation_date": "1995-08-14 04:00:00",
-        "expiration_date": "2026-08-13 04:00:00",
-        "updated_date": "2026-01-16 18:26:50",
+        "org": "Example Networks",
+        "registrar": "Example Registry (demo)",
+        "creation_date": "2018-01-01",
+        "expiration_date": "2028-01-01",
+        "updated_date": "2026-06-01",
         "name_servers": [
-          "ELLIOTT.NS.CLOUDFLARE.COM",
-          "HERA.NS.CLOUDFLARE.COM"
+          "ns1.example.net",
+          "ns2.example.net"
         ],
         "status": [
-          "clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited",
-          "clientTransferProhibited https://icann.org/epp#clientTransferProhibited",
-          "clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited"
+          "Demo record"
         ],
         "emails": []
       },
-      "certificate_transparency": [],
+      "certificate_transparency": [
+        "www.example.com",
+        "app.example.com",
+        "docs.example.com",
+        "news.example.com"
+      ],
       "passive_dns": [],
       "api_results": [],
-      "related_domains": [],
-      "discovered_subdomains": [
-        "example.com"
+      "related_domains": [
+        "example.net",
+        "example.org"
       ],
-      "total_related_domains": 0,
-      "total_subdomains": 1,
+      "discovered_subdomains": [
+        "www.example.com",
+        "app.example.com",
+        "docs.example.com",
+        "news.example.com"
+      ],
+      "total_related_domains": 2,
+      "total_subdomains": 4,
       "acquisitions": [],
       "total_acquisitions": 0
     },
@@ -39,46 +50,47 @@
         "example.com": {
           "A": [
             {
-              "type": "A",
-              "ip": "104.20.23.154"
-            },
-            {
-              "type": "A",
-              "ip": "172.66.147.243"
+              "ip": "192.0.2.10"
             }
           ],
           "MX": [
             {
-              "type": "MX",
-              "priority": 0,
-              "exchange": "."
+              "priority": 10,
+              "exchange": "mail.example.com"
             }
           ],
           "NS": [
             {
-              "type": "NS",
-              "nameserver": "hera.ns.cloudflare.com."
+              "nameserver": "ns1.example.net"
             },
             {
-              "type": "NS",
-              "nameserver": "elliott.ns.cloudflare.com."
+              "nameserver": "ns2.example.net"
             }
           ],
           "TXT": [
             {
-              "type": "TXT",
-              "txt": "\"v=spf1 -all\""
-            },
-            {
-              "type": "TXT",
-              "txt": "\"_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9\""
+              "txt": "v=spf1 -all"
             }
           ],
           "CNAME": []
+        },
+        "www.example.com": {
+          "A": [
+            {
+              "ip": "192.0.2.11"
+            }
+          ]
         }
       },
       "subdomains": [
-        "www.example.com"
+        "www.example.com",
+        "app.example.com",
+        "docs.example.com",
+        "news.example.com",
+        "support.example.com",
+        "status.example.com",
+        "api.example.com",
+        "mail.example.com"
       ],
       "email_security": {
         "domain": "example.com",
@@ -94,73 +106,102 @@
       "port_scan": {
         "total_scanned": 2,
         "domains_with_open_ports": 2,
-        "total_open_ports": 6,
+        "total_open_ports": 2,
+        "engine": "Synthetic demo",
         "domain_results": {
           "example.com": {
-            "target": "172.66.147.243",
-            "timestamp": 1786080838.7649221,
-            "total_ports": 20,
-            "open_ports": 3,
-            "ports": [
-              {
-                "port": 80,
-                "open": true,
-                "banner": null
-              },
-              {
-                "port": 443,
-                "open": true,
-                "banner": null
-              },
-              {
-                "port": 8080,
-                "open": true,
-                "banner": null
-              }
+            "target": "192.0.2.10",
+            "open_ports": 1,
+            "open_port_list": [
+              443
             ]
           },
           "www.example.com": {
-            "target": "104.20.23.154",
-            "timestamp": 1786080838.7649221,
-            "total_ports": 20,
-            "open_ports": 3,
-            "ports": [
-              {
-                "port": 80,
-                "open": true,
-                "banner": null
-              },
-              {
-                "port": 8080,
-                "open": true,
-                "banner": null
-              },
-              {
-                "port": 443,
-                "open": true,
-                "banner": null
-              }
+            "target": "192.0.2.11",
+            "open_ports": 1,
+            "open_port_list": [
+              443
             ]
           }
         }
       },
       "api_results": [],
-      "total_subdomains": 1,
-      "timestamp": 1786080838.764957
+      "total_subdomains": 8,
+      "timestamp": 1781524805
     },
     "attack_surface": {
       "target": "example.com",
       "keywords_used": [
         "example"
       ],
-      "asns": [],
-      "total_asns": 0,
-      "netblocks": [],
-      "total_netblocks": 0,
+      "asns": [
+        {
+          "asn": 64496,
+          "name": "Example Networks",
+          "matched_keyword": "example",
+          "source": "Demo"
+        },
+        {
+          "asn": 64497,
+          "name": "Example Services",
+          "matched_keyword": "example",
+          "source": "Demo"
+        }
+      ],
+      "total_asns": 2,
+      "netblocks": [
+        {
+          "cidr": "192.0.2.0/24",
+          "asn": 64496,
+          "description": "Example Networks",
+          "cloud": {
+            "provider": "AWS",
+            "region": "demo-east"
+          }
+        },
+        {
+          "cidr": "198.51.100.0/24",
+          "asn": 64497,
+          "description": "Example Services",
+          "cloud": {
+            "provider": "Azure",
+            "region": "demo-west"
+          }
+        },
+        {
+          "cidr": "203.0.113.0/24",
+          "asn": 64497,
+          "description": "Example Services",
+          "cloud": {
+            "provider": "GCP",
+            "region": "demo-north"
+          }
+        }
+      ],
+      "total_netblocks": 3,
+      "exposed_buckets": [
+        {
+          "bucket": "example-demo.test",
+          "type": "AWS",
+          "file_count": 12,
+          "matched_keyword": "example"
+        },
+        {
+          "bucket": "example-assets.test",
+          "type": "GCP",
+          "file_count": 8,
+          "matched_keyword": "example"
+        }
+      ],
+      "total_exposed_buckets": 2,
+      "tagged_known_ips": [],
+      "cloud_summary": {
+        "aws": 1,
+        "azure": 1,
+        "gcp": 1
+      },
       "shodan_org_results": [],
       "total_shodan_org_results": 0,
-      "exposed_buckets": [],
-      "total_exposed_buckets": 0,
       "fullhunt_hosts": [],
       "total_fullhunt_hosts": 0,
       "netlas_hosts": [],
@@ -168,674 +209,161 @@
       "zoomeye_hosts": [],
       "total_zoomeye_hosts": 0,
       "onyphe_hosts": [],
-      "total_onyphe_hosts": 0,
-      "tagged_known_ips": [],
-      "cloud_summary": {
-        "aws": 0,
-        "azure": 0,
-        "gcp": 0
-      }
+      "total_onyphe_hosts": 0
     },
     "threat": {
       "target_domain": "example.com",
-      "leaks": [],
-      "dark_web": [],
+      "leaks": [
+        {
+          "title": "Sample archive",
+          "source": "Demo",
+          "date": "2026-06-12",
+          "type": "Archive",
+          "details": "Fictional sample archive"
+        },
+        {
+          "title": "Sample dataset",
+          "source": "Demo",
+          "date": "2026-05-16",
+          "type": "Dataset",
+          "details": "Fictional sample dataset"
+        }
+      ],
+      "dark_web": [
+        {
+          "target": "Example Networks",
+          "source": "Demo",
+          "type": "Mention",
+          "risk_level": "low",
+          "details": "Fictional mention in a demo bulletin"
+        }
+      ],
       "credentials": [],
       "email_reputation": [],
-      "intelx_phonebook": [],
-      "unique_emails_found": [],
-      "total_emails_found": 0,
-      "total_leaks": 0,
-      "total_dark_web": 0,
+      "intelx_phonebook": [
+        {
+          "value": "hello@example.com",
+          "type": "Email"
+        },
+        {
+          "value": "docs.example.com",
+          "type": "Domain"
+        }
+      ],
+      "unique_emails_found": [
+        "hello@example.com"
+      ],
+      "total_emails_found": 1,
+      "total_leaks": 2,
+      "total_dark_web": 1,
       "total_credentials": 0,
-      "total_intelx_phonebook": 0,
-      "timestamp": 1786080844.20209
+      "total_intelx_phonebook": 2,
+      "timestamp": 1781524810
     },
     "typosquat": {
       "target_domain": "example.com",
-      "total_generated": 1971,
-      "total_active": 84,
+      "total_generated": 128,
+      "total_active": 8,
       "similarity_threshold": 80,
       "typosquats": [
         {
-          "domain": "exampler.com",
-          "type": "Character insertion",
+          "domain": "examp1e.test",
+          "type": "Replacement",
           "status": "Suspicious",
-          "risk_score": 73,
+          "risk_score": 91,
           "has_dns": true,
           "has_mx": true,
-          "ip": "103.168.172.37",
+          "ip": "203.0.113.50",
           "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 20,
-          "title": "Exampler Consulting"
+          "content_similarity": 96,
+          "title": "Example Editions"
         },
         {
-          "domain": "example1.com",
-          "type": "Character insertion",
+          "domain": "examplle.test",
+          "type": "Repetition",
           "status": "Suspicious",
-          "risk_score": 73,
+          "risk_score": 82,
           "has_dns": true,
           "has_mx": true,
-          "ip": "192.185.44.208",
+          "ip": "203.0.113.51",
           "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 20,
-          "title": "Example 1"
+          "content_similarity": 85,
+          "title": "Example Editions"
         },
         {
-          "domain": "eexample.com",
-          "type": "Character insertion",
+          "domain": "exarnple.test",
+          "type": "Homoglyph",
           "status": "Suspicious",
-          "risk_score": 72,
+          "risk_score": 76,
           "has_dns": true,
           "has_mx": true,
-          "ip": "96.38.240.54",
+          "ip": "203.0.113.52",
           "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 10,
-          "title": "eExample.com"
+          "content_similarity": 64,
+          "title": "Example Posters"
         },
         {
-          "domain": "exampleg.com",
-          "type": "Character insertion",
+          "domain": "exmaple.test",
+          "type": "Transposition",
           "status": "Suspicious",
-          "risk_score": 72,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "43.252.42.21",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 10,
-          "title": "eg.G - exampleG"
-        },
-        {
-          "domain": "ex-ample.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 72,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "172.67.154.24",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 10,
-          "title": "courier.new"
-        },
-        {
-          "domain": "example7.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 72,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "35.212.120.76",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 10,
-          "title": "Example7 - Website Development, Maintenance, Training, Consultation - Larry Otis McCort"
-        },
-        {
-          "domain": "excample.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 72,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "103.224.182.241",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 10,
-          "title": "excample.com"
-        },
-        {
-          "domain": "wexample.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 72,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "151.80.23.108",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 10,
-          "title": "Le m\u00e9dia des projets web - Wexample"
-        },
-        {
-          "domain": "examplet.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 71,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "3.33.130.190",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "examplel.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 71,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "188.40.59.208",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": "Directory listing for /"
-        },
-        {
-          "domain": "exampl.com",
-          "type": "Character omission",
-          "status": "Suspicious",
-          "risk_score": 71,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "199.191.50.184",
-          "http_status": 200,
-          "similarity": 92,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "exmple.com",
-          "type": "Character omission",
-          "status": "Suspicious",
-          "risk_score": 71,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "67.210.233.131",
-          "http_status": 200,
-          "similarity": 92,
-          "content_similarity": 0,
-          "title": "Example Website, Exmple Website - Exmple.com"
-        },
-        {
-          "domain": "xample.com",
-          "type": "Character omission",
-          "status": "Suspicious",
-          "risk_score": 71,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "23.227.38.65",
-          "http_status": 200,
-          "similarity": 92,
-          "content_similarity": 0,
-          "title": "XAMPLE"
-        },
-        {
-          "domain": "4example.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 61,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "76.223.54.146",
-          "http_status": 0,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "example2.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 61,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "172.67.195.22",
-          "http_status": 403,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "exampe.com",
-          "type": "Character omission",
-          "status": "Suspicious",
-          "risk_score": 61,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "172.238.172.116",
-          "http_status": 0,
-          "similarity": 92,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "exampley.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 61,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "76.223.54.146",
-          "http_status": 0,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "examples.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 61,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "34.54.3.56",
-          "http_status": 403,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "exampled.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 61,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "64.190.63.222",
-          "http_status": 436,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "exxample.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 61,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "172.67.144.240",
-          "http_status": 403,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "examp-le.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 61,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "172.237.159.210",
-          "http_status": 0,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "sexample.com",
-          "type": "Character insertion",
-          "status": "Suspicious",
-          "risk_score": 61,
-          "has_dns": true,
-          "has_mx": true,
-          "ip": "76.223.54.146",
-          "http_status": 0,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "example3.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 58,
+          "risk_score": 68,
           "has_dns": true,
           "has_mx": false,
-          "ip": "104.26.15.194",
+          "ip": "203.0.113.53",
           "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 20,
-          "title": "example3.com | domain statistics, example titles, keywords, links"
+          "content_similarity": 48,
+          "title": "Example Press"
         },
         {
-          "domain": "example4.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 58,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "178.104.242.54",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 20,
-          "title": "example4.com | .us domain statistics, example titles, keywords, links"
-        },
-        {
-          "domain": "example5.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 58,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "13.223.25.84",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 20,
-          "title": "Example5.com is for sale | HugeDomains"
-        },
-        {
-          "domain": "examplec.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 58,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "13.223.25.84",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 20,
-          "title": "ExampleC.com is for sale | HugeDomains"
-        },
-        {
-          "domain": "examplea.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 58,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "13.223.25.84",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 20,
-          "title": "ExampleA.com is for sale | HugeDomains"
-        },
-        {
-          "domain": "example9.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 58,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "54.243.117.197",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 20,
-          "title": "example9.com is for sale | HugeDomains"
-        },
-        {
-          "domain": "exampleb.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 58,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "13.223.25.84",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 20,
-          "title": "ExampleB.com is for sale | HugeDomains"
-        },
-        {
-          "domain": "rexample.com",
-          "type": "Character insertion",
+          "domain": "exampl.test",
+          "type": "Omission",
           "status": "Potential",
           "risk_score": 57,
           "has_dns": true,
           "has_mx": false,
-          "ip": "54.243.117.197",
+          "ip": "203.0.113.54",
           "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 10,
-          "title": "RexAmple.com is for sale | HugeDomains"
+          "content_similarity": 22,
+          "title": "Exampl Studio"
         },
         {
-          "domain": "exammple.com",
-          "type": "Character insertion",
+          "domain": "ex-ample.test",
+          "type": "Hyphenation",
           "status": "Potential",
-          "risk_score": 57,
+          "risk_score": 48,
           "has_dns": true,
           "has_mx": false,
-          "ip": "13.223.25.84",
+          "ip": "203.0.113.55",
           "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 10,
-          "title": "Exammple.com is for sale | HugeDomains"
+          "content_similarity": 12,
+          "title": "Ex-Ample"
         },
         {
-          "domain": "example6.com",
-          "type": "Character insertion",
+          "domain": "exemple.test",
+          "type": "Vowel swap",
           "status": "Potential",
-          "risk_score": 57,
+          "risk_score": 34,
           "has_dns": true,
           "has_mx": false,
-          "ip": "104.21.59.130",
+          "ip": "203.0.113.56",
           "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 10,
-          "title": null
+          "content_similarity": 5,
+          "title": "Exemple Records"
         },
         {
-          "domain": "e-xample.com",
-          "type": "Character insertion",
+          "domain": "example1.test",
+          "type": "Addition",
           "status": "Potential",
-          "risk_score": 56,
+          "risk_score": 22,
           "has_dns": true,
           "has_mx": false,
-          "ip": "172.67.130.200",
+          "ip": "203.0.113.57",
           "http_status": 200,
-          "similarity": 93,
           "content_similarity": 0,
-          "title": "Tech &amp; Betting Mastermind: Innov\u00e1ci\u00f3k \u00e9s strat\u00e9gi\u00e1k a fogad\u00e1s vil\u00e1g\u00e1ban"
-        },
-        {
-          "domain": "dexample.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 56,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "185.143.234.238",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": "\u0627\u0645\u06cc\u0631\u0631\u0636\u0627 \u0639\u0644\u06cc\u062c\u0627\u0646 | \u062a\u0648\u0633\u0639\u0647\u200c\u062f\u0647\u0646\u062f\u0647 \u0648\u0631\u062f\u067e\u0631\u0633 \u0648 \u0644\u0627\u0631\u0627\u0648\u0644"
-        },
-        {
-          "domain": "exapmple.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 56,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "134.122.194.162",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": "\u76ee\u5f55\u5927\u5168_\u7b80\u5355\u641c\u7d22\u5bfc\u822a - Exapmple\u4e0a\u7f51\u5bfc\u822a"
-        },
-        {
-          "domain": "exampple.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 56,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "15.197.148.33",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "examplee.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 56,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "162.248.211.18",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "exampleq.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 56,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "192.241.217.167",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "examle.com",
-          "type": "Character omission",
-          "status": "Potential",
-          "risk_score": 56,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "212.92.104.7",
-          "http_status": 200,
-          "similarity": 92,
-          "content_similarity": 0,
-          "title": "Loading..."
-        },
-        {
-          "domain": "exyample.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 56,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "104.26.4.80",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": "Online Consultant"
-        },
-        {
-          "domain": "exampole.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 56,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "3.33.130.190",
-          "http_status": 200,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "examplez.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 46,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "76.223.54.146",
-          "http_status": 0,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "exsample.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 46,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "13.248.169.48",
-          "http_status": 0,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "eample.com",
-          "type": "Character omission",
-          "status": "Potential",
-          "risk_score": 46,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "13.248.169.48",
-          "http_status": 0,
-          "similarity": 92,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "exaple.com",
-          "type": "Character omission",
-          "status": "Potential",
-          "risk_score": 46,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "104.247.81.99",
-          "http_status": 410,
-          "similarity": 92,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "examplek.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 46,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "162.159.133.6",
-          "http_status": 500,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "example8.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 46,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "172.67.208.120",
-          "http_status": 404,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "examplle.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 46,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "172.67.134.87",
-          "http_status": 521,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
-        },
-        {
-          "domain": "examlple.com",
-          "type": "Character insertion",
-          "status": "Potential",
-          "risk_score": 46,
-          "has_dns": true,
-          "has_mx": false,
-          "ip": "121.254.178.252",
-          "http_status": 0,
-          "similarity": 93,
-          "content_similarity": 0,
-          "title": null
+          "title": "Example One"
         }
       ],
-      "timestamp": 1786080907.655773
+      "timestamp": 1781524815
     },
     "news": {
       "target": "example.com",
@@ -843,49 +371,49 @@
       "total_articles": 6,
       "articles": [
         {
-          "title": "Fight Club at 30: toxic masculinity handbook or clever takedown of capitalism? - The Conversation",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOU2NXQXlSd0JZbFdoaVRsdnZITW9sM3IwSXFLTkVjSGJzeHBMUUN6SkoxN0dQMFdCT3JiWC1WelplSkJPX3BYbkhmOEZXNHJ0N1BQQ3hFa0V0ZVpFMzZINm1kOUhZcEI2c25oZ2JIWGZDOTFlQ0VXVUNtS1ZVWEVseXY1cDZ5QlRhUG5zYmZoQi14SGYwNFdNOE9WWkJQcTJXNmdEVDUzOG5tTm91Qk8yWA?oc=5&hl=en-IN&gl=IN&ceid=IN:en",
-          "published": "Tue, 28 Apr 2026 07:00:00 GMT",
-          "publisher": "The Conversation",
-          "snippet": "Fight Club at 30: toxic masculinity handbook or clever takedown of capitalism?  The Conversation"
+          "title": "New print exhibition opens",
+          "url": "https://news.example.com/demo/prints",
+          "published": "2026-06-14",
+          "publisher": "Example News (demo)",
+          "snippet": "Example Editions presents a collection of geometric posters."
         },
         {
-          "title": "One-of-a-kind experiment tracked plant evolution in response to climate change at 30 sites worldwide - University of California, Berkeley",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPQzFVazFpdlZZSWRqS1dna3ZHYzltaTBUTTREaHFRbXVNckdMWXBwTURrQTl3QmtBRDhWeHdERUdMMEZkbk5nQ19DM3kxcC1HcG15RURWcERDVzVOY096c0lOT3N2NmpFMFlPd2huemFrWFFwOWxyWjE2S3AtX0hCNEtZMzJVZ3hERU11cTc2bFJtbmJwS2xLalRVT0drWGRTNkt4a1pJUVYtNFdoeW15bUZxRzNCel9IQnV6cnd1SmV3WUVIbExRMTdfazNQUnRKeWt1cA?oc=5&hl=en-IN&gl=IN&ceid=IN:en",
-          "published": "Thu, 26 Mar 2026 07:00:00 GMT",
-          "publisher": "University of California, Berkeley",
-          "snippet": "One-of-a-kind experiment tracked plant evolution in response to climate change at 30 sites worldwide  University of California, Berkeley"
+          "title": "Studio adds a design archive",
+          "url": "https://news.example.com/demo/archive",
+          "published": "2026-06-11",
+          "publisher": "Example News (demo)",
+          "snippet": "Visitors can browse the first year of the fictional studio’s work."
         },
         {
-          "title": "\u2018Quiz Show\u2019 at 30: The Last of the Middlebrow Masterpieces - The Reveal | Scott Tobias",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQVVAwLVdtRWdBa2g5NWJRTTRYU1RuSng5NHB1Z0lvZnR5a0dfazhWaXhvWGpodWQ2U3VLdDZMcGZXdVJiNUdKUmRaX0dCNV9RVGRTUEgtZUtBZWdRZk1DOWdSXzZJXzJzZEpfblowVE9uaGRhMHBGTmczR3c2dG9NTw?oc=5&hl=en-IN&gl=IN&ceid=IN:en",
-          "published": "Wed, 13 Nov 2024 08:00:00 GMT",
-          "publisher": "The Reveal | Scott Tobias",
-          "snippet": "\u2018Quiz Show\u2019 at 30: The Last of the Middlebrow Masterpieces  The Reveal | Scott Tobias"
+          "title": "Example Networks updates its help center",
+          "url": "https://news.example.com/demo/support",
+          "published": "2026-06-06",
+          "publisher": "Example News (demo)",
+          "snippet": "The sample support site now includes a guide to the archive."
         },
         {
-          "title": "Global annual wetland dataset at 30 m with a fine classification system from 2000 to 2022 - Nature",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE05M1RtRHNaSVAwaXlPaTR2MlhGU3Q2YXY4eUtjemZYdlV5SkVycnJtRkkwTHdTbHdRZnhuREEtRXktZVFlQkdzSE9Mb0lrdXRDUml3ZTNiaHlVdmU1eWlJ?oc=5&hl=en-IN&gl=IN&ceid=IN:en",
-          "published": "Sat, 23 Mar 2024 07:00:00 GMT",
-          "publisher": "Nature",
-          "snippet": "Global annual wetland dataset at 30 m with a fine classification system from 2000 to 2022  Nature"
+          "title": "Workshop dates announced",
+          "url": "https://news.example.com/demo/workshops",
+          "published": "2026-06-02",
+          "publisher": "Example News (demo)",
+          "snippet": "The demo studio plans a series of public workshops on typography."
         },
         {
-          "title": "Die Hard at 30: how it remains the quintessential American action movie - The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQT2lEMUlBNjhaTWRHV3BOaVFJR1E1dktTZE5HemgxMU1sNVBiWU9VTXRpWmZOeEpNTHFOWTd0SG9Oc1l1WWxEdjFJc2gzTUE1d25Kb0dicDAxV0o2aDZnSWpWSUNzUUdNR1N5ZjZoajc3ZHd6TmNjcEEwMlJoQWxIbWRtSmFTcFhMcWczV19OeDRNQllWY2ZBTzFjSlU0eXc?oc=5&hl=en-IN&gl=IN&ceid=IN:en",
-          "published": "Thu, 12 Jul 2018 07:00:00 GMT",
-          "publisher": "The Guardian",
-          "snippet": "Die Hard at 30: how it remains the quintessential American action movie  The Guardian"
+          "title": "Example Services launches a status page",
+          "url": "https://news.example.com/demo/status",
+          "published": "2026-05-28",
+          "publisher": "Example News (demo)",
+          "snippet": "The sample project introduces a page for scheduled maintenance."
         },
         {
-          "title": "Association between breastfeeding and intelligence, educational attainment, and income at 30 years of age: a prospective birth cohort study from Brazil - The Lancet",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxObGtFVXV0SDlwaVpHWk14b0VGc2t2RDZJYTFpcWwxM0NJcy04NzJfRU9fZk9hNXdra2h1N3VHNUdXUXl3elRIT05xVEVoSUpNb095SFl4NVhrWE9hZkhMajlDVHQ1VTJ2N19mbVlKNkQyQ2x0TkZ4eUZHYmloQURCQ2FXd3NoSG5zaGJr?oc=5&hl=en-IN&gl=IN&ceid=IN:en",
-          "published": "Wed, 01 Apr 2015 07:00:00 GMT",
-          "publisher": "The Lancet",
-          "snippet": "Association between breastfeeding and intelligence, educational attainment, and income at 30 years of age: a prospective birth cohort study from Brazil  The Lancet"
+          "title": "A new collection takes shape",
+          "url": "https://news.example.com/demo/collection",
+          "published": "2026-05-21",
+          "publisher": "Example News (demo)",
+          "snippet": "The fictional team explores the use of color and form in print."
         }
       ],
-      "timestamp": 1786080909.685379
+      "timestamp": 1781524820
     }
   }
 }

@@ -1,21 +1,21 @@
 ---
 title: Web UI Guide
-description: Read the dashboard, compare recorded screenshots and export a report.
+description: Read the dashboard, compare screenshots and export a report.
 section: Web UI
 order: 1
 ---
 
-The local dashboard shows progress, module summaries, an interactive graph and the report. It has no authentication. Keep the server on loopback and use [the recorded demo](/docs/getting-started/#try-the-offline-demo) for a walkthrough.
+The local dashboard shows progress, module summaries, an interactive graph and the report. It has no authentication. Keep the server on loopback and use [the offline demo](/docs/getting-started/#try-the-offline-demo) for a walkthrough.
 
 ## Demo mode
 
-Run `python -m farsight web --demo` from a [prepared checkout](/docs/getting-started/#start-the-dashboard). Open [the local dashboard](http://127.0.0.1:8000/) and look for the **Demo mode** banner. The recorded domain is fixed to `example.com`. Select **Start Scan** to begin the replay.
+Run `python -m farsight web --demo` from a [prepared checkout](/docs/getting-started/#start-the-dashboard). Open [the local dashboard](http://127.0.0.1:8000/) and look for the **Demo mode** banner. The demo domain is fixed to `example.com`. Select **Start Scan** to begin the replay.
 
-The bundled recording contains all six modules. The dashboard reads saved data and local screenshots. Changes to the form do not alter the recording. [Architecture](/docs/architecture/#demo-replay) explains how replay works.
+The bundled demo covers all six modules. Its network records, exposure examples and page previews are fictional. The dashboard reads local files, so changes to the form do not alter the results. [Architecture](/docs/architecture/#demo-replay) explains how replay works.
 
 ## Starting a scan
 
-The screenshots below use illustrative data. Counts and domains will differ from the recorded demo.
+The screenshots below use illustrative data. Your own results will vary.
 
 <img src="/assets/docs/web-ui-scan-form.png" alt="Dashboard form with all six modules selected" />
 

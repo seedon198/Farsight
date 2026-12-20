@@ -21,12 +21,12 @@ The [Extended Attack Surface](/docs/module-attack-surface/) panel adds context f
 
 ## Output shape
 
-This excerpt from the [bundled recording](/docs/web-ui/#demo-mode) shows the distinction between the record text and the flag indicating whether Farsight found it.
+This excerpt from the [synthetic demo](/docs/web-ui/#demo-mode) shows the distinction between the record text and the flag indicating whether Farsight found it.
 
 ```json
 {
   "target_domain": "example.com",
-  "total_subdomains": 1,
+  "total_subdomains": 8,
   "email_security": {
     "domain": "example.com",
     "spf": { "found": true, "record": "v=spf1 -all" },

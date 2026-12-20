@@ -24,14 +24,14 @@ Farsight caches provider IP ranges independently and refreshes them after 24 hou
 
 ## Output shape
 
-The [bundled demo](/docs/web-ui/#demo-mode) includes this module. The recording contains empty network and storage results, so seeing zeros in these tables is expected.
+The [bundled demo](/docs/web-ui/#demo-mode) uses fictional network and storage records to illustrate these counts.
 
 ```json
 {
   "target": "example.com",
-  "total_asns": 0,
-  "total_netblocks": 0,
-  "total_exposed_buckets": 0
+  "total_asns": 2,
+  "total_netblocks": 3,
+  "total_exposed_buckets": 2
 }
 ```
 

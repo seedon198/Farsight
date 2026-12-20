@@ -15,11 +15,11 @@ Inside your activated virtual environment, use `python -m pip` for package insta
 
 ## Do I need API keys?
 
-No. The demo uses a bundled recording. In live assessments, [optional providers](/docs/configuration/) affect coverage. Treat an empty panel as an absence of results. Missing data, unavailable providers and partial failures can all leave it empty.
+No. The bundled demo uses fictional data. In live assessments, [optional providers](/docs/configuration/) affect coverage. Treat an empty panel as an absence of results. Missing data, unavailable providers and partial failures can all leave it empty.
 
 ## Why does the demo keep showing example.com?
 
-The recording sets the domain and determines the available results. A **Demo mode** banner identifies the replay. The [dashboard guide](/docs/web-ui/#demo-mode) explains how saved screenshots and reports work.
+The bundled example sets the domain and determines the available results. A **Demo mode** banner identifies the replay. The [dashboard guide](/docs/web-ui/#demo-mode) explains how saved screenshots and reports work.
 
 ## Why does the dashboard say a scan is already running?
 
@@ -31,7 +31,7 @@ Keep the dashboard on loopback. It has no authentication. Anyone who can reach i
 
 ## Why is a screenshot missing?
 
-The demo only shows images saved with the recording. The dashboard has no live fallback for missing demo images. Outside demo mode, screenshots require Playwright and Chromium, and a page may still be unavailable.
+The demo only shows images bundled with the demo. The dashboard has no live fallback for missing demo images. Outside demo mode, screenshots require Playwright and Chromium, and a page may still be unavailable.
 
 ## Why is Download PDF missing?
 
