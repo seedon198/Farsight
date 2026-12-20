@@ -14,7 +14,7 @@ const canonical = new URL(path, Astro.site);
 const image = new URL('/assets/farsight-share.png', Astro.site);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={[{ home: path === '/' }]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

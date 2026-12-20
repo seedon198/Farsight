@@ -51,7 +51,7 @@ const sessions = [
         {index === 1 && <h2 class="label past">Past presentations</h2>}
         <article aria-labelledby={`talk-${event.city}`}>
           <div class="session">
-            <p class="label track">{event.track}</p>
+            <p class="label kicker track">{event.track}</p>
             <Heading class="conference" id={`talk-${event.city}`}>{event.name}{' '}<span>{event.year}</span></Heading>
             <p class="title">{event.title}</p>
             <p class="speaker">
@@ -98,11 +98,10 @@ const sessions = [
     border: 1px solid var(--line);
     border-top: 3px solid var(--signal);
   }
-  .past { margin: 2.75rem 0 1rem; font-size: .9rem; }
-  article + article { margin-top: clamp(1.5rem, 3vw, 2.75rem); }
+  .past { margin: 2.75rem 0 1rem; font-size: .9rem; scroll-margin-top: 1.5rem; }
+  article + article { margin-top: clamp(1.5rem, 3vw, 2.75rem); scroll-margin-top: 1.5rem; }
   .session { padding: var(--inset) 0 var(--inset) var(--inset); }
-  .track { display: flex; align-items: center; gap: .75rem; color: var(--signal); font-size: clamp(.72rem, 3.35vw, .875rem); }
-  .track::before { content: ''; width: 2.25rem; height: 2px; background: currentColor; }
+  .track { font-size: clamp(.72rem, 3.35vw, .875rem); }
   .conference { font-size: min(4.7vw, 4.1rem); line-height: .96; letter-spacing: -.02em; word-spacing: .035em; }
   .conference span { color: var(--signal); }
   .title { font-size: clamp(1.3rem, 2.05vw, 1.85rem); line-height: 1.25; text-wrap: balance; margin-top: 1.25rem; }

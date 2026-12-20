@@ -1,31 +1,180 @@
-<section class="section" id="install">
-  <div>
-    <h2>Get started</h2>
-    <p>Install the released CLI in a virtual environment, or <a href="/docs/#try-the-offline-demo">try the offline dashboard demo</a> from source.</p>
+---
+const environment = [
+  ['python3 -m venv .venv', 'py -m venv .venv'],
+  ['source .venv/bin/activate', String.raw`.\.venv\Scripts\Activate.ps1`],
+];
+const recipes = [
+  {
+    id: 'cli',
+    title: 'Released CLI',
+    commands: [
+      ...environment,
+      ['python -m pip install farsight-recon'],
+      ['farsight version'],
+      ['farsight --help'],
+    ],
+  },
+  {
+    id: 'demo',
+    title: 'Offline demo',
+    commands: [
+      ['git clone https://github.com/seedon198/Farsight.git'],
+      ['cd Farsight'],
+      ...environment,
+      ['python -m pip install -r requirements-web.txt'],
+      ['python -m farsight web --demo'],
+    ],
+  },
+];
+---
+<section class="section" id="install" aria-labelledby="install-title">
+  <div class="intro">
+    <p class="label kicker">Python 3.11.5+</p>
+    <h2 id="install-title">Get started</h2>
+    <p class="lead">Install the CLI from PyPI or try the dashboard from source. Once installed, the demo runs offline with sample data and needs no API keys.</p>
+    <div class="guides">
+      <a href="/docs/">Setup guide <span aria-hidden="true">→</span></a>
+      <a href="/docs/cli-reference/">CLI reference <span aria-hidden="true">→</span></a>
+    </div>
   </div>
-  <div class="command">
-    <code>pip install farsight-recon</code>
-    <button aria-live="polite">Copy</button>
+
+  <div class="terminal" data-reveal>
+    <fieldset>
+      <legend class="sr-only">Choose a setup</legend>
+      {recipes.map(({ id, title }, i) => (
+        <label>
+          <input class="sr-only" type="radio" name="install-mode" value={id} checked={i === 0} aria-controls={`setup-${id}`} />
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18">
+            {id === 'cli'
+              ? <path d="m3 4 6 6-6 6M10 16h7" />
+              : <path d="M2 3h16v11H2zM10 14v3m-4 0h8" />}
+          </svg>
+          {title}
+        </label>
+      ))}
+    </fieldset>
+    {recipes.map(({ id, commands }) => (
+      <div id={`setup-${id}`} class="recipe">
+        <pre><code>{commands.map(([posix, windows]) => (
+          <span class="line" data-posix={windows && posix} data-windows={windows}>{posix.split(/(?<=\/)/).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</span>
+        ))}</code></pre>
+        {id === 'cli'
+          ? <p>Start in a fresh directory outside the Farsight checkout.</p>
+          : <p>Open <a href="http://127.0.0.1:8000/">127.0.0.1:8000</a>, confirm <strong>Demo mode</strong> and select <strong>Start Scan</strong>. <a href="/docs/web-ui/">Dashboard guide →</a></p>}
+      </div>
+    ))}
+    <div class="toolbar">
+      <span class="fallback">macOS / Linux · <a href="/docs/#windows-powershell">Windows setup</a></span>
+      <select aria-label="Choose your shell" hidden>
+        <option value="posix">macOS / Linux</option>
+        <option value="windows">PowerShell</option>
+      </select>
+      <button type="button" hidden>
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17">
+          <path d="M7 7h10v11H7zM4 13H2V2h10v2" />
+        </svg>
+        <span role="status">Copy commands</span>
+      </button>
+    </div>
   </div>
 </section>
+
 <script>
-  const button = document.querySelector<HTMLButtonElement>('#install button')!;
-  button.addEventListener('click', async () => {
-    button.disabled = true;
+  const terminal = document.querySelector<HTMLElement>('#install .terminal')!;
+  const shell = terminal.querySelector('select')!;
+  const copy = terminal.querySelector('button')!;
+  const status = copy.querySelector('span')!;
+  let reset: number;
+  function resetFeedback() {
+    window.clearTimeout(reset);
+    status.textContent = 'Copy commands';
+  }
+  function refresh() {
+    resetFeedback();
+    terminal.querySelectorAll<HTMLElement>('[data-windows]').forEach(line => {
+      line.textContent = shell.value === 'windows' ? line.dataset.windows! : line.dataset.posix!;
+    });
+  }
+
+  terminal.addEventListener('change', refresh);
+  copy.addEventListener('click', async () => {
+    const mode = terminal.querySelector<HTMLInputElement>('input:checked')!.value;
+    const code = terminal.querySelector(`#setup-${mode} code`)!;
+    const commands = Array.from(code.children, line => line.textContent).join('\n');
+    window.clearTimeout(reset);
     try {
-      await navigator.clipboard.writeText(document.querySelector('#install code')!.textContent!);
-      button.textContent = 'Copied';
+      await navigator.clipboard.writeText(commands);
+      status.textContent = 'Copied';
     } catch {
-      button.textContent = 'Select text to copy';
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      status.textContent = 'Copy manually';
     }
-    setTimeout(() => { button.textContent = 'Copy'; button.disabled = false; }, 2000);
+    reset = window.setTimeout(resetFeedback, 2500);
   });
+
+  terminal.querySelector<HTMLElement>('.fallback')!.hidden = true;
+  shell.hidden = copy.hidden = false;
+  refresh();
 </script>
+
 <style>
-  section { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
-  p { max-width: 28rem; margin-top: 1.25rem; }
-  .command { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: 1.4rem; border: 1px solid var(--line); background: var(--ink); font: .95rem var(--mono); }
-  button { color: var(--signal); }
-  button:hover { color: var(--bone); }
-  @media (max-width: 800px) { section { grid-template-columns: 1fr; } }
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .lead { max-width: 26rem; margin-top: 1.3rem; color: var(--stone); font-size: clamp(1.05rem, 1.35vw, 1.2rem); }
+  .guides { display: flex; flex-wrap: wrap; gap: .8rem 1.8rem; margin-top: 1.75rem; }
+  .guides a { text-decoration: none; font: 500 .9rem/1.5 var(--mono); }
+  .guides span { margin-left: .25rem; color: var(--signal); }
+  .terminal { min-width: 0; background: var(--ink); border: 1px solid var(--line); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); overflow: hidden; }
+  fieldset { display: flex; margin: 0; padding: 0; border: 0; min-width: 0; }
+  label, .toolbar { display: flex; align-items: center; font: 500 .82rem/1.5 var(--mono); }
+  label {
+    flex: 1; justify-content: center; gap: .65rem;
+    padding: 1rem .5rem; cursor: pointer; color: var(--stone);
+    border-bottom: 1px solid var(--line);
+  }
+  label + label { border-left: 1px solid var(--line); }
+  label:hover { color: var(--bone); }
+  label:has(:checked) { color: var(--bone); background: var(--page-bg); border-bottom-color: var(--signal); }
+  label:has(:checked) svg { color: var(--signal); }
+  label:has(:focus-visible) { outline: 2px solid var(--signal); outline-offset: -4px; }
+  svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .terminal:has([value="cli"]:checked) #setup-demo,
+  .terminal:has([value="demo"]:checked) #setup-cli { display: none; }
+  .recipe { background: var(--page-bg); padding: clamp(1rem, 2.5vw, 2rem); }
+  pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: clamp(.8rem, 1.15vw, .97rem)/1.65 var(--mono); }
+  .line { display: block; position: relative; padding-left: 2ch; }
+  .line + .line { margin-top: .38rem; }
+  .line::before { position: absolute; left: 0; content: '$'; color: var(--signal); user-select: none; }
+  .terminal:has(option[value="windows"]:checked) .line::before { content: '>'; }
+  .recipe p { color: var(--stone); margin-top: 1.45rem; font-size: .93rem; }
+  .recipe a, .recipe strong { color: var(--bone); }
+  .recipe a:hover { color: var(--signal); }
+  .toolbar {
+    justify-content: space-between; gap: .35rem; flex-wrap: wrap;
+    border-top: 1px solid var(--line); padding: .35rem clamp(.85rem, 2.5vw, 2rem);
+  }
+  select { font: inherit; color: var(--bone); cursor: pointer; border: 0; background: var(--ink); margin-left: -.2rem; }
+  .fallback { color: var(--stone); padding-block: .55rem; }
+  button:not([hidden]) { display: inline-flex; align-items: center; gap: .5rem; color: var(--signal); padding: 0; }
+  button:hover:not([hidden]) { color: var(--bone); }
+  select:hover { color: var(--signal); }
+  select, button { min-height: 44px; }
+  @media (max-width: 850px) {
+    section { grid-template-columns: minmax(0, 1fr); }
+    .lead { max-width: 38rem; }
+  }
+  @media (max-width: 480px) {
+    label, .toolbar { font-size: .75rem; }
+    label { gap: .4rem; }
+    .guides { gap: .7rem 1.25rem; }
+  }
 </style>

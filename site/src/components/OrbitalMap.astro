@@ -7,7 +7,7 @@ const nodes = [
   [264, -28], [264, 25], [264, 198],
 ].map(([radius, angle]) => {
   const radians = (Math.PI / 180) * angle;
-  return { x: radius * Math.cos(radians), y: radius * Math.sin(radians) };
+  return { x: radius * Math.cos(radians), y: radius * Math.sin(radians), angle };
 });
 const connections = [
   [0,5,10,17], [0,6,11,1,7,12,2,8,13,3,9,14,4,5],
@@ -33,12 +33,21 @@ const signals = [0, 7, 9, 11, 16];
   </g>
   <g stroke="#a39c90" stroke-opacity=".72">
     {connections.map(route => (
-      <polyline points={route.map(i => `${nodes[i].x},${nodes[i].y}`).join(' ')}/>
+      <polyline pathLength="1" points={route.map(i => `${nodes[i].x},${nodes[i].y}`).join(' ')}/>
     ))}
     {nodes.slice(0,5).map(({x,y}) => <path d={`M0 0L${x} ${y}`}/>)}
   </g>
-  {nodes.map(({x,y}, i) => (
+  <g class="sweep" stroke="var(--signal)" opacity="0">
+    {Array.from({ length: 12 }, (_, i) => (
+      <path transform={`rotate(${-3 * i})`} d="M103 0H222" stroke-width="3" opacity={.22 - i * .018} />
+    ))}
+    <path d="M103 0H238" />
+  </g>
+  {nodes.map(({x,y,angle}, i) => (
     <g transform={`translate(${x} ${y})`} fill={signals.includes(i) ? '#ff5a1f' : '#ede9e1'}>
+      {signals.includes(i) && (
+        <circle class="return" r="13" fill="none" stroke="var(--signal)" opacity="0" style={`animation-delay: ${(angle + 150) * 10}ms`} />
+      )}
       {signals.includes(i) && <circle r="13" fill="black" stroke="#ff5a1f"/>}
       <circle r={signals.includes(i) ? 6 : 5} stroke="#000" stroke-width="2"/>
     </g>
@@ -49,5 +58,23 @@ const signals = [0, 7, 9, 11, 16];
 </svg>
 <style>
   svg { width: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    polyline { animation: connect 1.4s ease-out; }
+    .sweep { transform-origin: center; animation: scan 3.6s linear; }
+    .return { transform-box: fill-box; transform-origin: center; animation: ping .9s ease-out; }
+    @keyframes connect {
+      from { stroke-dasharray: 0 1; }
+      to { stroke-dasharray: 1 0; }
+    }
+    @keyframes scan {
+      from { transform: rotate(-150deg); }
+      8%, 90% { opacity: 1; }
+      to { transform: rotate(210deg); }
+    }
+    @keyframes ping {
+      from { opacity: 1; }
+      to { transform: scale(2.2); opacity: 0; }
+    }
+  }
   @media (max-width: 850px) { svg { margin: auto; width: min(82%, 24rem); } }
 </style>

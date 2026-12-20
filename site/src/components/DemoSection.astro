@@ -1,50 +1,268 @@
 ---
 const views = [
-  ['graph', 'Asset graph', 'The graph connects a domain to related infrastructure and lookalike sites.'],
-  ['scan', 'Overview', 'The local dashboard shows progress and totals for each module.'],
-  ['typosquat', 'Lookalikes', 'Compare similar domain names and review their risk scores.'],
-  ['report', 'Report', 'Review findings in the browser or download a copy for your team.'],
+  {
+    id: 'graph', title: 'Asset graph',
+    caption: 'See how subdomains and lookalikes connect to example.com.',
+    icon: 'M10 3h4v4h-4zM3 17h4v4H3zM17 17h4v4h-4zM12 7v5M5 17v-5h14v5',
+  },
+  {
+    id: 'scan', title: 'Overview',
+    caption: 'Check progress and totals across all six modules.',
+    icon: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  },
+  {
+    id: 'typosquat', title: 'Lookalikes',
+    caption: 'Compare eight similar domain names and their risk scores.',
+    icon: 'M3 3h13v13H3zM8 16v5h13V8h-5',
+  },
+  {
+    id: 'report', title: 'Report',
+    caption: 'Review the executive summary and findings before export.',
+    icon: 'M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h8',
+  },
 ];
 ---
 <section id="dashboard" class="section">
-  <div class="heading">
-    <h2>Local dashboard</h2>
-    <a href="/docs/web-ui/">Dashboard guide →</a>
+  <div class="section-heading">
+    <div>
+      <p class="label kicker">Interactive preview</p>
+      <h2>Local dashboard</h2>
+    </div>
+    <a href="/docs/web-ui/">Dashboard guide <span aria-hidden="true">→</span></a>
   </div>
-  <div class="controls" aria-label="Dashboard previews" role="group" hidden>
-    {views.map(([id, title], i) => <button aria-pressed={i === 0} aria-controls={id}>{title}</button>)}
+
+  <div class="viewer" data-reveal role="group" aria-label="Dashboard previews" aria-roledescription="carousel">
+    <nav aria-label="Dashboard views">
+      {views.map(({ id, title, icon }) => (
+        <a href={`#${id}`} aria-controls={id}>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d={icon} /></svg>
+          {title}
+        </a>
+      ))}
+    </nav>
+    <div class="slides">
+      {views.map(({ id, title, caption }) => (
+        <figure id={id} aria-label={title}>
+          <a href={`/assets/web-ui-${id}.png`} aria-label={`Open full-size ${title} preview`}>
+            <img src={`/assets/web-ui-${id}.png`} alt={`Farsight dashboard, ${title}`} loading="lazy" />
+          </a>
+          <figcaption><span>Example data</span> {caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <button class="expand" type="button" aria-haspopup="dialog" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10V3h7M14 3h7v7M21 14v7h-7M10 21H3v-7" /></svg>
+      Expand
+    </button>
+    <div class="pager" hidden>
+      <button type="button" aria-label="Previous view">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" /></svg>
+      </button>
+      <span aria-hidden="true"><strong>01</strong> / {String(views.length).padStart(2, '0')}</span>
+      <button type="button" aria-label="Next view">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></svg>
+      </button>
+      <span class="announcement" aria-live="polite" aria-atomic="true"></span>
+    </div>
   </div>
-  {views.map(([id, title, caption]) => (
-    <figure id={id}>
-      <a href={`/assets/web-ui-${id}.png`} aria-label={`Open full-size ${title} preview`}>
-        <img src={`/assets/web-ui-${id}.png`} alt={`Farsight dashboard, ${title}`} loading="lazy" />
-      </a>
-      <figcaption>{caption} Example data.</figcaption>
-    </figure>
-  ))}
+
+  <dialog aria-labelledby="preview-title">
+    <div class="toolbar">
+      <strong id="preview-title"></strong>
+      <button type="button" class="zoom">Zoom in</button>
+      <button type="button" class="close" aria-label="Close preview" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg>
+      </button>
+    </div>
+    <div class="enlarged" tabindex="0" role="group" aria-label="Expanded screenshot">
+      <img alt="" />
+    </div>
+  </dialog>
 </section>
 <script>
-  const controls = document.querySelector<HTMLElement>('#dashboard .controls')!;
-  const buttons = controls.querySelectorAll('button');
-  function show(selected: HTMLButtonElement) {
-    buttons.forEach(button => {
-      button.setAttribute('aria-pressed', String(button === selected));
-      document.getElementById(button.getAttribute('aria-controls')!)!.hidden = button !== selected;
+  const section = document.querySelector<HTMLElement>('#dashboard')!;
+  const viewer = section.querySelector<HTMLElement>('.viewer')!;
+  const rail = viewer.querySelector<HTMLElement>('.slides')!;
+  const slides = [...rail.querySelectorAll('figure')];
+  const links = [...viewer.querySelectorAll<HTMLAnchorElement>('nav a')];
+  const pager = viewer.querySelector<HTMLElement>('.pager')!;
+  const [previous, next] = pager.querySelectorAll('button');
+  const expand = viewer.querySelector<HTMLButtonElement>('.expand')!;
+  let current = -1;
+
+  function select(index: number) {
+    if (!slides[index] || current === index) return;
+    current = index;
+    slides.forEach((slide, i) => {
+      slide.inert = i !== current;
+      links[i].setAttribute('aria-current', String(i === current));
+    });
+    pager.querySelector('strong')!.textContent = String(current + 1).padStart(2, '0');
+    pager.querySelector('.announcement')!.textContent =
+      `${current + 1} of ${slides.length}, ${slides[current].getAttribute('aria-label')}. ${slides[current].querySelector('figcaption')!.textContent}`;
+  }
+
+  function go(index: number) {
+    const target = (index + slides.length) % slides.length;
+    const adjacent = Math.abs(current - target) === 1;
+    select(target);
+    rail.scrollTo({ left: target * rail.clientWidth, behavior: adjacent ? 'auto' : 'instant' });
+  }
+
+  function handleLink(link: HTMLAnchorElement, action: () => void) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      action();
     });
   }
-  buttons.forEach(button => button.addEventListener('click', () => show(button)));
-  show(buttons[0]);
-  controls.hidden = false;
+
+  links.forEach((link, i) => handleLink(link, () => go(i)));
+  previous.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  viewer.addEventListener('keydown', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const focused = event.target as HTMLElement;
+    const vertical = focused.closest('nav') && matchMedia('(width > 900px)').matches;
+    const target = new Map([
+      ['ArrowLeft', current - 1], ['ArrowRight', current + 1],
+      ['Home', 0], ['End', slides.length - 1],
+    ]);
+    if (vertical) target.set('ArrowUp', current - 1).set('ArrowDown', current + 1);
+    const index = target.get(event.key);
+    if (index === undefined) return;
+    event.preventDefault();
+    go(index);
+    if (focused.closest('a')) links[current].focus({ preventScroll: true });
+  });
+  const sync = () => select(Math.round(rail.scrollLeft / rail.clientWidth));
+  rail.addEventListener('onscrollend' in rail ? 'scrollend' : 'scroll', sync);
+  pager.hidden = false;
+  sync();
+
+  const dialog = section.querySelector('dialog')!;
+  const enlarged = dialog.querySelector<HTMLElement>('.enlarged')!;
+  const image = enlarged.querySelector('img')!;
+  const zoom = dialog.querySelector<HTMLButtonElement>('.zoom')!;
+  let opener: HTMLElement;
+
+  function openPreview(trigger: HTMLElement) {
+    opener = trigger;
+    const source = slides[current].querySelector('img')!;
+    image.src = source.src;
+    image.alt = source.alt;
+    dialog.querySelector('strong')!.textContent = slides[current].getAttribute('aria-label');
+    dialog.showModal();
+  }
+
+  function toggleZoom() {
+    const zoomed = enlarged.classList.toggle('zoomed');
+    zoom.textContent = zoomed ? 'Fit to view' : 'Zoom in';
+  }
+
+  if (typeof dialog.showModal === 'function') {
+    expand.hidden = false;
+    expand.addEventListener('click', () => openPreview(expand));
+    rail.querySelectorAll('a').forEach(link => handleLink(link, () => openPreview(link)));
+    zoom.addEventListener('click', toggleZoom);
+    image.addEventListener('click', toggleZoom);
+    dialog.querySelector('.close')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      if (enlarged.classList.contains('zoomed')) toggleZoom();
+      opener.focus({ preventScroll: true });
+    });
+  }
 </script>
 <style>
-  .heading, .controls:not([hidden]) { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-  .heading { justify-content: space-between; margin-bottom: 2rem; }
-  .controls:not([hidden]) { gap: 0; }
-  button { padding: .9rem clamp(.5rem, 2vw, 1.5rem); color: var(--stone); font: 500 .9rem var(--mono); }
-  button:hover, button[aria-pressed=true] { color: var(--bone); }
-  button[aria-pressed=true] { border-bottom: 2px solid var(--signal); }
-  figure { margin: 0; padding: clamp(.6rem, 3vw, 2.75rem); border: 1px solid var(--line); background: var(--ink); }
-  img { margin: auto; width: 100%; max-height: 38rem; aspect-ratio: 2; object-fit: contain; }
-  figcaption { margin-top: 1rem; color: var(--stone); text-align: center; font: .88rem/1.6 var(--mono); }
-  @media (max-width: 540px) { button { font-size: .73rem; padding-inline: .38rem; } }
+  .viewer, dialog { background: var(--ink); color: var(--bone); border: 1px solid var(--line); }
+  .viewer { display: grid; }
+  nav, nav a, .pager, button, .toolbar { display: flex; align-items: center; }
+  [hidden] { display: none; }
+  nav a, button {
+    padding: 0 clamp(.85rem, 2vw, 1.65rem);
+    gap: .65rem;
+    justify-content: center;
+    min-height: 3.75rem;
+    font: 500 .9rem var(--mono);
+    text-decoration: none;
+  }
+  nav a { color: var(--stone); }
+  svg { width: 1.15rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; }
+  nav a:hover { color: var(--bone); }
+  nav a[aria-current=true] { color: var(--bone); box-shadow: inset 0 -3px var(--signal); }
+  nav a[aria-current=true] svg, button:hover { color: var(--signal); }
+  .viewer :focus-visible, dialog :focus-visible { outline-offset: -3px; }
+
+  .slides {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+  .viewer:has(.pager:not([hidden])) .slides { scrollbar-width: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .slides { scroll-behavior: smooth; }
+  }
+  figure { flex: 0 0 100%; margin: 0; min-width: 0; scroll-snap-align: start; }
+  figure a { display: block; padding: clamp(.25rem, 1.4vw, 1.3rem); background: var(--page-bg); cursor: zoom-in; }
+  figure img { width: 100%; aspect-ratio: 2; object-fit: contain; }
+  figcaption {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    padding: .85rem 1.5rem;
+    min-height: 4.5rem;
+    border-top: 1px solid var(--line);
+    font-size: .98rem;
+  }
+  figcaption span { flex: none; font: 500 .75rem var(--mono); color: var(--stone); text-transform: uppercase; letter-spacing: .06em; }
+  .pager { gap: .9rem; padding: 0 1rem; font: .82rem var(--mono); color: var(--stone); }
+  .pager strong { color: var(--signal); font-weight: 500; }
+  .pager button, .close { padding: 0; width: 2.75rem; min-height: 2.75rem; color: var(--bone); border: 1px solid var(--line); }
+  .pager button:hover, .close:hover { color: #000; background: var(--signal); border-color: var(--signal); }
+  .announcement { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  @media (width > 900px) {
+    #dashboard { padding-top: clamp(2.5rem, 6svh, 6rem); }
+    .viewer { grid-template-columns: clamp(12rem, 18vw, 16rem) minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
+    nav { grid-area: 1 / 1; flex-direction: column; align-items: stretch; }
+    nav a { justify-content: start; border-bottom: 1px solid var(--line); }
+    nav a[aria-current=true] { box-shadow: inset 3px 0 var(--signal); background: var(--page-bg); }
+    .slides { grid-area: 1 / 2 / -1 / 3; border-left: 1px solid var(--line); }
+    figure { display: grid; grid-template-rows: 1fr auto; }
+    figure a { display: grid; align-items: center; }
+    figure img { max-height: max(22rem, 100svh - 24.5rem); }
+    .expand { grid-area: 2 / 1; align-self: end; justify-content: start; }
+    .pager { grid-area: 3 / 1; justify-content: space-between; height: 4.5rem; gap: 0; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 900px) {
+    .viewer { grid-template-columns: auto 1fr; }
+    nav { grid-column: 1 / -1; justify-content: space-evenly; }
+    nav a { flex: auto; padding: 0; }
+    .slides { grid-area: 2 / 1 / 3 / -1; border-top: 1px solid var(--line); }
+    figure { scroll-margin-block-start: 5rem; }
+    .expand { grid-area: 3 / 1; border: none; }
+    .pager { grid-area: 3 / 2; justify-content: end; }
+    figcaption { min-height: 0; padding: 1rem; gap: .6rem; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 650px) {
+    nav a { flex-direction: column; min-height: 4.5rem; gap: .4rem; font-size: clamp(.66rem, 3vw, .85rem); }
+    figure img { aspect-ratio: 1.7; }
+    figcaption { display: block; font-size: .92rem; }
+    figcaption span { display: block; margin-bottom: .35rem; font-size: .68rem; }
+    .expand, .pager { font-size: .77rem; gap: .5rem; padding-inline: .75rem; }
+  }
+
+  :global(html:has(#dashboard dialog[open])) { overflow: hidden; }
+  dialog { padding: 0; width: 96vw; max-width: 96vw; max-height: 96dvh; }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] { animation: expand .2s ease-out; }
+    @keyframes expand { from { opacity: .5; transform: scale(.97); } }
+  }
+  dialog::backdrop { background: rgb(0 0 0 / .89); }
+  .toolbar { padding: .5rem; gap: .5rem; border-bottom: 1px solid var(--line); }
+  .toolbar strong { margin-right: auto; padding-left: .5rem; font: 500 .9rem var(--mono); }
+  .zoom { min-height: 2.75rem; font-size: .8rem; padding-inline: .5rem; }
+  .enlarged { max-height: calc(96dvh - 4rem); overflow: auto; overscroll-behavior: contain; background: var(--page-bg); }
+  .enlarged img { width: 100%; max-height: inherit; object-fit: contain; cursor: zoom-in; }
+  .zoomed img { width: max(150%, 72rem); max-width: none; max-height: none; cursor: zoom-out; }
 </style>

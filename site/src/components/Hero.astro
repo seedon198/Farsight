@@ -7,7 +7,7 @@ import OrbitalMap from './OrbitalMap.astro';
     <h1 id="headline">Attack surface<br />intelligence</h1>
     <p class="lead">Farsight connects domain records, cloud assets and threat intelligence. Review your public footprint in the terminal or a local dashboard.</p>
     <div class="actions">
-      <a class="button" href="/docs/">Get started <span aria-hidden="true">→</span></a>
+      <a class="button" href="#install">Get started <span aria-hidden="true">→</span></a>
       <a class="label" href="#dashboard">Explore dashboard <span aria-hidden="true">↓</span></a>
     </div>
   </div>
@@ -23,6 +23,10 @@ import OrbitalMap from './OrbitalMap.astro';
   .actions a { margin: 0; text-decoration: none; }
   .actions .label { color: var(--bone); }
   .actions .label:hover { color: var(--signal); }
+  @media (prefers-reduced-motion: no-preference) {
+    .actions .label span { display: inline-block; transition: transform .2s; }
+    .actions .label:is(:hover, :focus-visible) span { transform: translateY(.25rem); }
+  }
   @media (max-width: 850px) {
     .hero { grid-template-columns: 1fr; gap: 2.25rem; padding-bottom: 2.5rem; }
     h1 { font-size: min(12.4vw, 5.6rem); }

@@ -1,23 +1,144 @@
 ---
+const home = Astro.url.pathname === '/';
 const docs = Astro.url.pathname.startsWith('/docs/');
+const sections = [
+  ['talks', 'Talks'],
+  ['dashboard', 'Dashboard'],
+  ['modules', 'Modules'],
+  ['install', 'Get started'],
+  ['contributors', 'Contributors'],
+];
 ---
-<header>
+<header class:list={[{ landing: home }]}>
   <div class="wrap">
-    <a href="/"><img class="logo" src="/assets/logo.svg" alt="Farsight home" /></a>
-    <nav aria-label="Main">
-      <a class="desktop" href="/#dashboard">Dashboard</a>
-      <a class="desktop" href="/#talks">Talks</a>
+    <a href={home ? '#main' : '/'}><img class="logo" src="/assets/logo.svg" alt="Farsight home" /></a>
+    {home && (
+      <button hidden type="button" aria-controls="navigation" aria-expanded="false">
+        Menu <span aria-hidden="true"></span>
+      </button>
+    )}
+    <nav id="navigation" aria-label="Main">
+      {home ? sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>) : (
+        <>
+          <a class="desktop" href="/#dashboard">Dashboard</a>
+          <a class="desktop" href="/#talks">Talks</a>
+        </>
+      )}
       <a href="/docs/" aria-current={docs ? 'location' : undefined}>Docs</a>
       <a href="https://github.com/seedon198/Farsight">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>
+<script>
+  const header = document.querySelector<HTMLElement>('header.landing');
+  if (header) {
+    const toggle = header.querySelector('button')!;
+    const nav = header.querySelector('nav')!;
+    const setMenu = (open: boolean) => toggle.setAttribute('aria-expanded', String(open));
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => setMenu(!isOpen()));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && isOpen()) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    for (const type of ['click', 'focusin']) {
+      document.addEventListener(type, event => {
+        if (isOpen() && !header.contains(event.target as Node)) setMenu(false);
+      });
+    }
+    header.addEventListener('click', event => {
+      if ((event.target as Element).closest('a')) setMenu(false);
+    });
+    matchMedia('(max-width: 62rem)').addEventListener('change', () => setMenu(false));
+
+    const sections = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'), link => ({
+      link, target: document.querySelector(link.hash)!,
+    }));
+    let frame = 0;
+    let active: HTMLAnchorElement | undefined;
+    const updatePosition = () => {
+      frame = 0;
+      const end = document.documentElement.scrollHeight - innerHeight;
+      const progress = end > 0 ? Math.min(1, Math.max(0, scrollY / end)) : 0;
+      const cutoff = end > 0 && scrollY >= end - 1 ? innerHeight : Math.min(320, Math.max(120, innerHeight * .32));
+      const current = sections.filter(({target}) => target.getBoundingClientRect().top <= cutoff).pop()?.link;
+      if (current !== active) {
+        active?.removeAttribute('aria-current');
+        active = current;
+        active?.setAttribute('aria-current', 'location');
+      }
+      header.style.setProperty('--progress', String(progress));
+    };
+    const schedule = () => { frame ||= requestAnimationFrame(updatePosition); };
+    window.addEventListener('scroll', schedule, { passive: true });
+    new ResizeObserver(schedule).observe(document.body);
+    schedule();
+  }
+</script>
 <style>
   header { border-bottom: 1px solid var(--line); }
+  .landing {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--page-bg);
+  }
+  .landing::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--signal);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+  }
   .wrap, nav { display: flex; align-items: center; justify-content: space-between; }
-  .wrap { height: clamp(4.25rem, 6vw, 5.25rem); }
-  nav { gap: clamp(1rem, 3vw, 2.75rem); font: 500 .875rem var(--mono); }
+  .wrap { height: var(--bar-height, clamp(4.25rem, 6vw, 5.25rem)); }
+  nav, button { font: 500 .875rem var(--mono); }
+  nav { gap: clamp(1rem, 2.25vw, 2.5rem); }
   a { text-decoration: none; }
+  nav a { padding-block: .8rem; }
   [aria-current], span { color: var(--signal); }
+  [aria-current] { text-decoration: underline; text-underline-offset: .45em; }
+  button { display: none; }
+  @media (max-width: 62rem) {
+    button:not([hidden]) { display: flex; align-items: center; gap: .75rem; padding: .9rem 0 .9rem .9rem; }
+    button span { position: relative; width: 1.4rem; }
+    button span::before, button span::after {
+      content: '';
+      display: block;
+      height: 2px;
+      background: currentColor;
+      transform: translateY(-3px);
+    }
+    button span::after { transform: translateY(3px); }
+    [aria-expanded="true"] span::before { transform: translateY(1px) rotate(45deg); }
+    [aria-expanded="true"] span::after { transform: translateY(-1px) rotate(-45deg); }
+    button:not([hidden]) + nav {
+      position: absolute;
+      inset: 100% 0 auto;
+      max-height: calc(100dvh - var(--bar-height));
+      overflow-y: auto;
+      display: grid;
+      gap: 0;
+      justify-content: stretch;
+      background: var(--page-bg);
+      padding: 0 var(--gutter) 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    button:not([hidden]) + nav a { border-top: 1px solid var(--line); padding-block: 1rem; }
+    button:not([hidden])[aria-expanded="false"] + nav { display: none; }
+    button[hidden] + nav a[href^="#"] { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      button span::before, button span::after { transition: transform .18s; }
+      button[aria-expanded="true"] + nav { animation: unfold .2s ease-out; }
+      @keyframes unfold { from { opacity: .4; transform: translateY(-.5rem); } }
+    }
+  }
   @media (max-width: 680px) { .desktop { display: none; } nav { font-size: .8rem; } }
+  @media (prefers-reduced-motion: reduce) { .landing::after { display: none; } }
 </style>

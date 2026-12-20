@@ -23,7 +23,7 @@ a { color: inherit; text-underline-offset: .24em; text-decoration-color: var(--s
 a:hover { color: var(--signal); }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
 ::selection { background: var(--signal); color: black; }
-.skip { position: absolute; top: -5rem; left: 1rem; background: var(--ink); padding: .5rem; }
+.skip { position: fixed; z-index: 10; top: -5rem; left: 1rem; background: var(--ink); padding: .5rem; }
 .skip:focus { top: .5rem; }
 .wrap { width: min(calc(100% - 2 * var(--gutter)), 78rem); margin: auto; }
 .logo { width: clamp(8rem, 15vw, 11rem); }
@@ -36,8 +36,13 @@ h1, h2, h3 {
 }
 h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
 .section { padding-block: clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--line); }
+.section-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+.section-heading a { font: 500 .9rem/1.8 var(--mono); text-decoration: none; }
+.section-heading span { color: var(--signal); }
 .label, .button { font: 500 .78rem/1.5 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
 .label { color: var(--stone); margin-bottom: 1rem; }
+.kicker { display: flex; align-items: center; gap: .75rem; color: var(--signal); }
+.kicker::before { content: ''; width: 2.25rem; height: 2px; background: currentColor; }
 .button {
   padding: .92rem 1.4rem; background: var(--signal); color: #000;
   display: inline-flex; gap: 1rem; align-items: center; text-decoration: none;
@@ -45,3 +50,18 @@ h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
 .button:hover { background: var(--bone); color: black; }
 button { cursor: pointer; color: inherit; font: inherit; background: none; border: none; }
 code, pre { font-family: var(--mono); }
+
+.home { --bar-height: clamp(4rem, 5.5vw, 4.75rem); scroll-padding-top: calc(var(--bar-height) + 1px); }
+@media (prefers-reduced-motion: no-preference) {
+  .home { scroll-behavior: smooth; }
+  .home .arriving { animation: rise .55s cubic-bezier(.2,.75,.3,1) var(--delay, 0s) backwards; }
+  @keyframes rise { from { opacity: .35; transform: translateY(1.25rem); } }
+  .home .button { transition: color .2s, background-color .2s; }
+  .home .button span { transition: transform .2s; }
+  .home .button:is(:hover, :focus-visible) span { transform: translateX(.25rem); }
+  /* Native proximity snapping can pull small mouse-wheel steps back to the same section. */
+  @media (min-height: 42rem) and (pointer: coarse) and (hover: none) {
+    .home { scroll-snap-type: y proximity; }
+    .home :is(#talks, #talks .past, #talks article + article, .section) { scroll-snap-align: start; }
+  }
+}

@@ -8,27 +8,89 @@ const people = [
   { name: 'Rohit Hadge', image: 'speaker-rohit-hadge', linkedin: 'rohithadge' },
 ];
 ---
-<section class="section" id="contributors">
-  <h2>Contributors</h2>
+<section class="section" id="contributors" aria-labelledby="people-title">
+  <div class="section-heading">
+    <div>
+      <p class="label kicker">Behind Farsight</p>
+      <h2 id="people-title">Contributors</h2>
+    </div>
+    <a href="https://github.com/seedon198/Farsight/blob/main/CONTRIBUTING.md">
+      How to contribute <span aria-hidden="true">↗</span>
+    </a>
+  </div>
   <ul>
     {people.map(({ name, image, github, linkedin, site }) => (
       <li>
-        <img src={`/assets/${image}.jpg`} alt="" width="76" height="76" loading="lazy" />
-        <div>
-          <h3>{name}</h3>
-          {github && <a href={`https://github.com/${github}`}>GitHub</a>}
-          {linkedin && <a href={`https://www.linkedin.com/in/${linkedin}/`}>LinkedIn</a>}
-          {site && <a href={site}>Website</a>}
+        <div class="portrait" data-reveal>
+          <img src={`/assets/${image}.jpg`} alt="" width="400" height="400" loading="lazy" />
+        </div>
+        <h3>{name}</h3>
+        <div class="profiles">
+          {github && (
+            <a href={`https://github.com/${github}`} aria-label={`${name} on GitHub`} title="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 1a11 11 0 0 0-3.48 21.43c.55.1.75-.24.75-.53v-2.06c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.69 1.13 1.69 1.13.98 1.69 2.58 1.2 3.21.92.1-.72.38-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92a4.25 4.25 0 0 1 1.13 2.96c0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.02.75 2.06v3.01c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/>
+              </svg>
+            </a>
+          )}
+          {linkedin && (
+            <a href={`https://www.linkedin.com/in/${linkedin}/`} aria-label={`${name} on LinkedIn`} title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="4" cy="4.4" r="2.25"/>
+                <path d="M2 8h4v14H2zm7 0h4v1.9c.85-1.43 2.22-2.25 4.1-2.25 3.55 0 5 2.3 5 6.28V22H18v-7.68c0-2.1-.67-3.08-2.28-3.08-1.9 0-2.57 1.33-2.57 3.3V22H9z"/>
+              </svg>
+            </a>
+          )}
+          {site && (
+            <a href={site} aria-label={`${name}’s website`} title="Website">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="10"/>
+                  <ellipse cx="12" cy="12" rx="4.5" ry="10"/>
+                  <path d="M2 12h20"/>
+                </g>
+              </svg>
+            </a>
+          )}
         </div>
       </li>
     ))}
   </ul>
-  <a href="https://github.com/seedon198/Farsight/blob/main/CONTRIBUTING.md">How to contribute ↗</a>
 </section>
 <style>
-  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); padding: 0; gap: 2rem; margin-block: 2.5rem; }
-  li { display: flex; gap: 1.25rem; align-items: center; }
-  img { height: 76px; object-fit: cover; filter: grayscale(1); }
-  h3 { font-size: 1.35rem; margin-bottom: .25rem; }
-  li a { display: inline-block; font: .78rem var(--mono); margin-right: .8rem; }
+  ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 clamp(1rem, 2vw, 1.8rem); padding: 0; margin: 0; }
+  li { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+  .portrait { position: relative; padding: 5px; }
+  .portrait::before, .portrait::after {
+    content: '';
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    border: solid var(--signal);
+  }
+  .portrait::before { inset: 0 auto auto 0; border-width: 2px 0 0 2px; }
+  .portrait::after { inset: auto 0 0 auto; border-width: 0 2px 2px 0; }
+  img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1); }
+  h3 { font-size: clamp(1.28rem, 1.65vw, 1.5rem); margin-top: 1rem; text-wrap: balance; }
+  .profiles { display: flex; gap: .25rem; margin: .4rem 0 0 -.5rem; }
+  .profiles a { display: grid; place-items: center; width: 2.5rem; height: 2.75rem; color: var(--stone); }
+  .profiles a:hover, .profiles a:focus-visible { color: var(--signal); }
+  .profiles svg { width: 1.25rem; fill: currentColor; }
+  li:is(:hover, :focus-within) img { filter: grayscale(0); }
+  @media (prefers-reduced-motion: no-preference) {
+    li:nth-child(3n+2) { --delay: 60ms; }
+    li:nth-child(3n+3) { --delay: 120ms; }
+    img { transition: filter .35s; }
+    .portrait::before, .portrait::after { transition: width .35s, height .35s; }
+    li:is(:hover, :focus-within) .portrait::before,
+    li:is(:hover, :focus-within) .portrait::after { width: 28%; height: 28%; }
+  }
+  @media (max-width: 68rem) {
+    ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    li { margin-bottom: 1.5rem; }
+    h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+  }
+  @media (max-width: 38rem) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>

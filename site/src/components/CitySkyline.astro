@@ -10,7 +10,7 @@ interface Props {
 const { city } = Astro.props;
 const Landmarks = landmarks[city];
 ---
-<svg viewBox="0 0 560 380" aria-hidden="true" fill="none">
+<svg viewBox="0 0 560 380" data-reveal aria-hidden="true" fill="none">
   <defs>
     <pattern id={`${city}-dots`} width="12" height="12" patternUnits="userSpaceOnUse">
       <circle cx="6" cy="6" r=".85" fill="#4d4840"/>
