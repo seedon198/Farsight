@@ -12,8 +12,6 @@ Farsight helps security teams review their public attack surface. It brings doma
 | Singapore · Feb 28–Mar 3, 2027 | Las Vegas · Aug 7, 2026 | Toronto · Oct 2, 2025 |
 | [Turning OSINT into Actionable Attack Surface Intelligence](https://blackhat.com/asia/arsenal/schedule/index.html#farsight-turning-osint-into-actionable-attack-surface-intelligence-58775) | [Turning OSINT into Actionable Attack Surface Intelligence](https://www.appsecvillage.com/events/dc-2026/farsight-turning-osint-into-actionable-attack-surface-intelligence-1206456) | [CLI-Based Recon and Threat Intelligence Framework](https://mohdarif.com/#talks:~:text=Black%20Hat%20SecTor%202025) |
 
-**Up next** · [Adlin Seedon D’Souza](https://github.com/seedon198) will present Farsight at [Black Hat Asia Arsenal](https://blackhat.com/asia/arsenal/schedule/index.html#farsight-turning-osint-into-actionable-attack-surface-intelligence-58775) at Marina Bay Sands in Singapore.
-
 ## Explore Farsight
 
 [Website](https://farsight.click/) · [Documentation](https://farsight.click/docs/) · [PyPI](https://pypi.org/project/farsight-recon/) · [Releases](https://github.com/seedon198/Farsight/releases) · [Brand kit](https://github.com/HexGuard-Security/farsight-brand)
