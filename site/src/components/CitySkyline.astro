@@ -24,7 +24,7 @@ const Landmarks = landmarks[city];
   <g clip-path={`url(#${city}-sun)`}>
     <path fill="#ff5a1f" d="M120 20h320v300H120z"/>
     {Array.from({length: 25}, (_, i) => (
-      <path d={`M120 ${133 + i * 7}h320`} stroke="#121212" stroke-width={.5 + i * .25}/>
+      <path d={`M120 ${133 + i * 7}h320`} stroke="var(--ink)" stroke-width={.5 + i * .25}/>
     ))}
   </g>
   <Landmarks />

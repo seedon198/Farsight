@@ -6,6 +6,7 @@
 
 :root {
   color-scheme: dark;
+  --page-bg: #000;
   --ink: #121212;
   --bone: #ede9e1;
   --signal: #ff5a1f;
@@ -16,7 +17,7 @@
   --gutter: clamp(1.25rem, 5vw, 5rem);
 }
 * { box-sizing: border-box; }
-body { margin: 0; color: var(--bone); background: #000; font: 1.05rem/1.6 'IBM Plex Sans', sans-serif; }
+body { margin: 0; color: var(--bone); background: var(--page-bg); font: 1.05rem/1.6 'IBM Plex Sans', sans-serif; }
 img, svg { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .24em; text-decoration-color: var(--signal); }
 a:hover { color: var(--signal); }
