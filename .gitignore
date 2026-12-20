@@ -35,6 +35,8 @@ venv.bak/
 
 # Testing
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
 .coverage
 htmlcov/
 
@@ -46,7 +48,8 @@ htmlcov/
 
 # Config with sensitive data
 config.local.py
-.env
+.env.*
+!.env.example
 
 # Local IntelX search cache
 /cache/
@@ -56,9 +59,9 @@ config.local.py
 Thumbs.db
 
 # Reports
+/reports/
 report.md
 
 # Local planning artifacts (specs/plans) - not for upstream
 docs/superpowers/
 .superpowers/
-

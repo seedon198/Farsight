@@ -39,7 +39,9 @@ _AZURE_JSON_LINK_RE = re.compile(
 )
 
 _PROVIDERS = ("aws", "gcp", "azure")
-_CACHE_TTL_SECONDS = 24 * 60 * 60  # providers publish updates ~weekly; a day keeps a long-lived web server reasonably fresh without refetching these large files every scan
+_CACHE_TTL_SECONDS = (
+    24 * 60 * 60
+)  # providers publish updates ~weekly; a day keeps a long-lived web server reasonably fresh without refetching these large files every scan
 
 _ranges_cache: Dict[str, List[Dict[str, Any]]] = {p: [] for p in _PROVIDERS}
 _ranges_cache_updated_at: Dict[str, float] = {}
@@ -53,7 +55,9 @@ def _is_stale(provider: str) -> bool:
     return (time.monotonic() - updated_at) >= _CACHE_TTL_SECONDS
 
 
-async def load_ranges(session: aiohttp.ClientSession) -> Dict[str, List[Dict[str, Any]]]:
+async def load_ranges(
+    session: aiohttp.ClientSession,
+) -> Dict[str, List[Dict[str, Any]]]:
     """
     Fetch (or return cached) AWS/GCP/Azure IP range data.
 
