@@ -2,13 +2,25 @@
 
 # Farsight
 
-Farsight helps security teams review their public attack surface. It brings domain records, infrastructure, lookalike sites and threat intelligence into one report. Work in the terminal or follow the results in a local dashboard.
+Farsight helps security teams review their public attack surface. It brings domain records, infrastructure, lookalike sites and threat intelligence into one report. Use the CLI or explore the results in a local dashboard.
+
+## Farsight at Black Hat Asia, DEF CON and SecTor
+
+| <a href="https://blackhat.com/asia/arsenal/schedule/index.html#farsight-turning-osint-into-actionable-attack-surface-intelligence-58775"><img src="https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/blackhat-logo.png" height="78" alt="Black Hat"></a> | <a href="https://www.appsecvillage.com/events/dc-2026/farsight-turning-osint-into-actionable-attack-surface-intelligence-1206456"><img src="https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/defcon34-logo.png" height="78" alt="DEF CON 34"></a> <a href="https://www.appsecvillage.com/events/dc-2026/farsight-turning-osint-into-actionable-attack-surface-intelligence-1206456"><img src="https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/appsecvillage-logo.png" height="78" alt="AppSec Village"></a> | <a href="https://mohdarif.com/#talks:~:text=Black%20Hat%20SecTor%202025"><img src="https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/blackhat-sector-logo.png" height="78" alt="SecTor"></a> |
+| :---: | :---: | :---: |
+| **Black Hat Asia 2027**<br>Selected for Arsenal | **DEF CON 34**<br>Presented at AppSec Village Arsenal | **SecTor 2025**<br>Presented at Arsenal |
+| Singapore · Feb 28–Mar 3, 2027 | Las Vegas · Aug 7, 2026 | Toronto · Oct 2, 2025 |
+| [Turning OSINT into Actionable Attack Surface Intelligence](https://blackhat.com/asia/arsenal/schedule/index.html#farsight-turning-osint-into-actionable-attack-surface-intelligence-58775) | [Turning OSINT into Actionable Attack Surface Intelligence](https://www.appsecvillage.com/events/dc-2026/farsight-turning-osint-into-actionable-attack-surface-intelligence-1206456) | [CLI-Based Recon and Threat Intelligence Framework](https://mohdarif.com/#talks:~:text=Black%20Hat%20SecTor%202025) |
+
+**Up next** · [Adlin Seedon D’Souza](https://github.com/seedon198) will present Farsight at [Black Hat Asia Arsenal](https://blackhat.com/asia/arsenal/schedule/index.html#farsight-turning-osint-into-actionable-attack-surface-intelligence-58775) at Marina Bay Sands in Singapore.
+
+## Explore Farsight
 
 [Website](https://farsight.click/) · [Documentation](https://farsight.click/docs/) · [PyPI](https://pypi.org/project/farsight-recon/) · [Releases](https://github.com/seedon198/Farsight/releases) · [Brand kit](https://github.com/HexGuard-Security/farsight-brand)
 
-> **Selected for Black Hat Asia 2027 Arsenal**
->
-> [Adlin Seedon D'Souza](https://github.com/seedon198) will present [Farsight: Turning OSINT into Actionable Attack Surface Intelligence](https://blackhat.com/asia/arsenal/schedule/index.html#farsight-turning-osint-into-actionable-attack-surface-intelligence-58775) at Marina Bay Sands, Singapore. The conference runs February 28–March 3, 2027.
+[![The Farsight dashboard graph connects a domain to its subdomains and lookalikes](https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-graph.png)](https://farsight.click/docs/web-ui/)
+
+**Explore the graph** · In this sample, follow the links from `example.com` to a subdomain like `api.example.com` or a lookalike like `examp1e.test`. [Take the dashboard tour →](https://farsight.click/docs/web-ui/)
 
 ## Try the offline demo
 
@@ -23,13 +35,17 @@ python -m pip install -r requirements-web.txt
 python -m farsight web --demo
 ```
 
-On Windows, create the environment with `py -m venv .venv` and activate it in PowerShell with `.\.venv\Scripts\Activate.ps1`. Run the last two commands with `python`.
+**Windows** · Create the environment with `py -m venv .venv` and activate it in PowerShell with `.\.venv\Scripts\Activate.ps1`. Run the last two commands with `python`.
 
-Open [the local dashboard](http://127.0.0.1:8000/), check for the **Demo mode** banner and select **Start Scan** to run the offline demo. Watch the graph populate, compare lookalike domains and download the Markdown report. The dashboard has no authentication. Keep it on loopback.
+1. Open [the local dashboard](http://127.0.0.1:8000/) and confirm the **Demo mode** banner is visible.
+2. Select **Start Scan** and watch the graph populate.
+3. Open **Typosquat Watch** to compare similar names, then download the Markdown report.
 
-[![The Farsight dashboard graph connects a domain to its subdomains and lookalikes](https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-graph.png)](https://farsight.click/docs/web-ui/)
+> **Keep the dashboard on loopback.** It has no authentication.
 
-Dashboard previews use illustrative data. [Dashboard tour](https://farsight.click/docs/web-ui/) · [Lookalike comparison](https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-typosquat.png) · [Report preview](https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-report.png) · [CLI reference](https://farsight.click/docs/cli-reference/)
+[![Typosquat Watch lists eight sample domains with their spelling changes and scores](https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-typosquat.png)](https://farsight.click/docs/module-typosquat/)
+
+**Spot the difference** · In this example, `examp1e.test` replaces the letter **l** with **1**. Compare it with `exmaple.test`, where **a** and **m** trade places.
 
 ## Install the released CLI
 
@@ -41,11 +57,17 @@ farsight version
 farsight --help
 ```
 
+[CLI reference](https://farsight.click/docs/cli-reference/) · [Optional providers](https://farsight.click/docs/configuration/)
+
 The [documentation](https://farsight.click/docs/) follows the repository's `main` branch. Check the [changelog](https://github.com/seedon198/Farsight/blob/main/CHANGELOG.md) for features that have yet to ship on PyPI. From a source checkout, use `python -m farsight` in place of `farsight`.
 
-**Only assess systems you own or have explicit permission to test.** Live assessments can contact external services and send traffic to hosts. Treat reports and screenshots as sensitive.
+> **Only assess systems you own or have explicit permission to test.** Live assessments can contact external services and send traffic to hosts. Treat reports and screenshots as sensitive.
 
 ## What the report covers
+
+[![Sample executive summary for example.com with findings grouped by category and Markdown and PDF download options](https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-report.png)](https://farsight.click/docs/reports/)
+
+**Read the summary** · The sample lists eight active lookalike candidates. Three scored above 70. Use the module details to verify findings and ownership before acting.
 
 | Review question | Where to look |
 | --- | --- |
@@ -56,15 +78,11 @@ The [documentation](https://farsight.click/docs/) follows the repository's `main
 | Which similar domains could impersonate the brand? | [Typosquatting detection](https://farsight.click/docs/module-typosquat/) |
 | What recent coverage provides context? | [News monitoring](https://farsight.click/docs/module-news/) |
 
-Farsight works without API keys. [Optional providers](https://farsight.click/docs/configuration/) affect coverage. Confirm ownership and findings before acting on them. [Reports](https://farsight.click/docs/reports/) include an executive summary and details for each module. Markdown is the default format. The source checkout also supports styled PDF export with Playwright and Chromium.
-
-## Past presentations
-
-- **DEF CON 34 · AppSec Village** · Las Vegas, August 7, 2026 · [Turning OSINT into Actionable Attack Surface Intelligence](https://www.appsecvillage.com/events/dc-2026/farsight-turning-osint-into-actionable-attack-surface-intelligence-1206456)
-- **SecTor 2025 · Arsenal** · Toronto, October 2, 2025 · [CLI-Based Recon and Threat Intelligence Framework](https://mohdarif.com/#talks)
+- **Coverage** · Farsight works without API keys. [Optional providers](https://farsight.click/docs/configuration/) can expand coverage.
+- **Export** · [Reports](https://farsight.click/docs/reports/) default to Markdown. The source checkout also supports styled PDF export with Playwright and Chromium.
 
 ## Community
 
-Meet the [contributors](https://github.com/seedon198/Farsight/blob/main/CONTRIBUTORS.md), read the [contributing guide](https://github.com/seedon198/Farsight/blob/main/CONTRIBUTING.md) or [report a vulnerability privately](https://github.com/seedon198/Farsight/security/policy).
+[Contributors](https://github.com/seedon198/Farsight/blob/main/CONTRIBUTORS.md) · [Contributing guide](https://github.com/seedon198/Farsight/blob/main/CONTRIBUTING.md) · [Report a vulnerability privately](https://github.com/seedon198/Farsight/security/policy).
 
 Farsight code is available under the [MIT License](https://github.com/seedon198/Farsight/blob/main/LICENSE). The Farsight name and logo follow the [HexGuard Security brand guidelines and license](https://github.com/HexGuard-Security/farsight-brand).
