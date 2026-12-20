@@ -1,37 +1,135 @@
 ---
+import MarinaBay from './MarinaBay.astro';
+
 const schedule = 'https://blackhat.com/asia/arsenal/schedule/index.html#farsight-turning-osint-into-actionable-attack-surface-intelligence-58775';
+const past = [
+  {
+    name: 'DEF CON 34',
+    track: 'AppSec Village',
+    city: 'Las Vegas',
+    date: '7 Aug 2026',
+    isoDate: '2026-08-07',
+    href: 'https://www.appsecvillage.com/events/dc-2026/farsight-turning-osint-into-actionable-attack-surface-intelligence-1206456',
+  },
+  {
+    name: 'SecTor',
+    track: 'Arsenal',
+    city: 'Toronto',
+    date: '2 Oct 2025',
+    isoDate: '2025-10-02',
+    href: 'https://mohdarif.com/#talks',
+  },
+];
 ---
-<section class="talks" id="talks" aria-label="Conference talks">
-  <a class="feature" href={schedule}>
-    <div>
-      <p class="label">Selected for Arsenal</p>
-      <h2>Black Hat Asia 2027</h2>
+<section id="talks" aria-label="Conference talks">
+  <article>
+    <div class="session">
+      <p class="label selection">Selected for Arsenal</p>
+      <h2>Black Hat Asia <span>2027</span></h2>
+      <p class="title">Turning OSINT into Actionable Attack Surface Intelligence</p>
+      <p class="speaker">Adlin Seedon D’Souza</p>
+      <a class="button" href={schedule}>View Arsenal session <span aria-hidden="true">↗</span></a>
     </div>
-    <div>
-      <p>Turning OSINT into Actionable Attack Surface Intelligence</p>
-      <p class="details">Adlin Seedon D’Souza · Singapore · 28 Feb – 3 Mar 2027</p>
+    <MarinaBay />
+    <div class="venue">
+      <p>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/>
+          <circle cx="12" cy="10" r="2.8"/>
+        </svg>
+        Marina Bay Sands, Singapore
+      </p>
+      <p>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 5h18v16H3zM3 10h18M8 2v6M16 2v6"/>
+        </svg>
+        <span>Conference dates</span> 28 Feb – 3 Mar 2027
+      </p>
     </div>
-    <span aria-hidden="true">↗</span>
-  </a>
-  <details>
-    <summary class="label">Past presentations</summary>
-    <a href="https://www.appsecvillage.com/events/dc-2026/farsight-turning-osint-into-actionable-attack-surface-intelligence-1206456">DEF CON 34 · AppSec Village · Las Vegas, 2026 ↗</a>
-    <a href="https://mohdarif.com/#talks">SecTor · Arsenal · Toronto, 2025 ↗</a>
-  </details>
+  </article>
+  <h3 class="label">Past presentations</h3>
+  <div class="past">
+    {past.map(event => (
+      <a href={event.href}>
+        <div>
+          <h4>{event.name}</h4>
+          <p>{event.track} · {event.city}</p>
+        </div>
+        <time datetime={event.isoDate}>{event.date}</time>
+        <span aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </div>
 </section>
 <style>
-  .feature { display: grid; align-items: center; grid-template-columns: 2fr 3fr auto; gap: 2rem; padding: 2rem 0; text-decoration: none; border-block: 1px solid var(--line); }
-  .feature .label, span { color: var(--signal); }
-  .label { margin-bottom: .4rem; }
-  h2 { font-size: clamp(1.95rem, 3vw, 3rem); }
-  .details { margin-top: .4rem; font: .85rem/1.6 var(--mono); color: var(--stone); }
-  span { font: 2.25rem var(--mono); }
-  summary { cursor: pointer; }
-  details { padding-block: 1.2rem .8rem; }
-  details a { display: block; width: fit-content; margin-block: .8rem; }
-  @media (max-width: 850px) {
-    .feature { grid-template-columns: 1fr auto; gap: 1rem; }
-    .feature div + div { grid-column: 1 / -1; }
-    span { grid-column: 2; grid-row: 1; }
+  #talks { scroll-margin-top: 1.5rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
+  article {
+    --inset: clamp(1.5rem, 3.5vw, 3.25rem);
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    align-items: center;
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--signal);
+  }
+  .session { padding: var(--inset) 0 var(--inset) var(--inset); }
+  .selection { display: flex; align-items: center; gap: .75rem; color: var(--signal); font-size: .875rem; }
+  .selection::before { content: ''; width: 2.25rem; height: 2px; background: currentColor; }
+  h2 { font-size: min(4.7vw, 4.1rem); line-height: .96; letter-spacing: -.02em; word-spacing: .035em; }
+  h2 span, .past span { color: var(--signal); }
+  .title { font-size: clamp(1.3rem, 2.05vw, 1.85rem); line-height: 1.25; text-wrap: balance; margin-top: 1.25rem; }
+  .speaker { margin-top: .65rem; font-size: 1.1rem; color: var(--stone); }
+  .button { margin-top: 1.75rem; }
+  .button span { font: 1.25rem/1 var(--mono); }
+  .venue {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+    padding: 1.35rem var(--inset);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font: 500 clamp(.88rem, 1.2vw, 1rem)/1.5 var(--mono);
+  }
+  .venue p { display: flex; align-items: center; gap: .8rem; }
+  .venue svg { width: 1.35rem; flex: none; fill: none; stroke: var(--signal); stroke-width: 1.7; }
+  .venue span, .past p { color: var(--stone); }
+  h3.label { margin: 2.75rem 0 .75rem; font-size: .9rem; }
+  .past { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; }
+  .past a {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    padding-block: 1.5rem;
+    text-decoration: none;
+    border-block: 1px solid var(--line);
+  }
+  .past a:hover { border-color: var(--signal); }
+  h4 {
+    margin: 0 0 .4rem;
+    font: 800 clamp(1.9rem, 3vw, 2.75rem)/1 var(--display);
+    font-stretch: 75%;
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+  }
+  .past time { margin-left: auto; font: .95rem var(--mono); white-space: nowrap; }
+  .past span { font: 1.7rem var(--mono); }
+  @media (max-width: 950px) {
+    .past { grid-template-columns: 1fr; gap: 0; }
+    .past a + a { border-top: 0; }
+    .venue { flex-direction: column; }
+  }
+  @media (max-width: 800px) {
+    article { grid-template-columns: 1fr; --inset: clamp(1rem, 5vw, 2rem); }
+    .session { padding: 2rem var(--inset) 0; }
+    h2 { font-size: min(8.55vw, 4rem); }
+    .venue p { flex-wrap: wrap; gap: .5rem; }
+    .venue { font-size: clamp(.73rem, 3.35vw, .94rem); }
+    .venue span { position: absolute; clip-path: inset(50%); }
+  }
+  @media (max-width: 510px) {
+    .past a { display: grid; gap: .5rem; grid-template-columns: 1fr auto; }
+    .past time { margin-left: 0; }
+    .past span { grid-row: 1 / 3; grid-column: 2; }
   }
 </style>
