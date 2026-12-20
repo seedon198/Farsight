@@ -1,30 +1,24 @@
 ---
 name: Bug report
-about: Something in FARSIGHT isn't working as expected
+about: Report a problem with Farsight or its documentation
 title: ""
 labels: bug
 assignees: ""
 ---
 
-**Describe the bug**
-A clear description of what went wrong.
+Please [report security vulnerabilities privately](https://github.com/seedon198/Farsight/security/policy). Remove secrets, personal information and assessment data before posting.
 
-**Command run**
-```
-python -m farsight scan ...
-```
+**What went wrong?**
 
-**Expected behavior**
-What you expected to happen.
+Describe the problem and what you expected instead.
 
-**Actual behavior**
-What actually happened. Paste the full error/traceback if there is one.
+**How can we reproduce it?**
+
+List the steps, command or page URL. Include a redacted traceback or screenshots if useful. For dashboard issues, mention whether the issue also occurs in demo mode.
 
 **Environment**
-- OS:
-- Python version (`python --version`):
-- FARSIGHT version (`python -m farsight version`):
-- Installed via: pip / poetry / source checkout
 
-**Additional context**
-Anything else that might help (target domain type, API keys configured, etc. - please don't paste actual API keys or scan results containing sensitive data).
+- Operating system
+- Farsight version (`python -m farsight version`) or commit
+- Python version and installation method for CLI or dashboard issues
+- Browser and device for dashboard or website issues

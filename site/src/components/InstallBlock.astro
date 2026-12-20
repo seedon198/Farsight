@@ -1,46 +1,31 @@
----
-const commands = [
-  'pip install farsight-recon',
-  'farsight scan example.com',
-].join('\n');
----
-<section id="install" class="mx-auto max-w-3xl px-6 py-16 2xl:max-w-4xl">
-  <h2 class="mb-6 text-center font-display text-2xl uppercase text-[var(--ink)]">Zero to Scanning in 2 Commands</h2>
-  <div class="brutal-border brutal-shadow relative bg-[var(--surface)]">
-    <button
-      type="button"
-      data-copy-target="install-commands"
-      class="surface-cta brutal-border absolute right-3 top-3 px-3 py-1 font-display text-xs uppercase"
-    >
-      Copy
-    </button>
-    <pre id="install-commands" class="overflow-x-auto p-6 pr-24 font-mono text-sm text-[var(--ink)]"><code>{commands}</code></pre>
+<section class="section" id="install">
+  <div>
+    <h2>Get started</h2>
+    <p>Install the released CLI in a virtual environment, or <a href="/docs/#try-the-offline-demo">try the offline dashboard demo</a> from source.</p>
   </div>
-  <p class="mt-4 text-center text-sm text-[var(--ink)]">
-    Requires Python 3.10+. Prefer to run from source? See the <a href="https://github.com/seedon198/Farsight#install" class="underline">README</a>.
-  </p>
+  <div class="command">
+    <code>pip install farsight-recon</code>
+    <button aria-live="polite">Copy</button>
+  </div>
 </section>
-
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      if (button.disabled) return;
-      const targetId = button.dataset.copyTarget;
-      if (!targetId) return;
-      const target = document.getElementById(targetId);
-      if (!target) return;
-      const original = button.textContent;
-      button.disabled = true;
-      try {
-        await navigator.clipboard.writeText(target.innerText);
-        button.textContent = 'Copied!';
-        await new Promise((resolve) => setTimeout(resolve, 2000));
-      } catch {
-        // clipboard write failed (denied permission or insecure context) - fall through to restore label
-      } finally {
-        button.textContent = original;
-        button.disabled = false;
-      }
-    });
+  const button = document.querySelector<HTMLButtonElement>('#install button')!;
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+      await navigator.clipboard.writeText(document.querySelector('#install code')!.textContent!);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Select text to copy';
+    }
+    setTimeout(() => { button.textContent = 'Copy'; button.disabled = false; }, 2000);
   });
 </script>
+<style>
+  section { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+  p { max-width: 28rem; margin-top: 1.25rem; }
+  .command { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: 1.4rem; border: 1px solid var(--line); background: var(--ink); font: .95rem var(--mono); }
+  button { color: var(--signal); }
+  button:hover { color: var(--bone); }
+  @media (max-width: 800px) { section { grid-template-columns: 1fr; } }
+</style>

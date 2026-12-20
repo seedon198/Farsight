@@ -1,22 +1,50 @@
 ---
+const views = [
+  ['graph', 'Asset graph', 'The graph connects a domain to related infrastructure and lookalike sites.'],
+  ['scan', 'Overview', 'The local dashboard shows progress and totals for each module.'],
+  ['typosquat', 'Lookalikes', 'Compare similar domain names and review their risk scores.'],
+  ['report', 'Report', 'Review findings in the browser or download a copy for your team.'],
+];
 ---
-<section class="mx-auto max-w-4xl px-6 py-16 2xl:max-w-5xl">
-  <h2 class="mb-8 text-center font-display text-2xl uppercase text-[var(--ink)]">See It In Action</h2>
-  <div class="brutal-border brutal-shadow overflow-hidden bg-[var(--surface)]">
-    <div class="flex items-center gap-2 border-b-[3px] border-[var(--ink)] bg-[var(--accent-primary)] px-4 py-3">
-      <span class="h-3 w-3 rounded-full bg-white"></span>
-      <span class="h-3 w-3 rounded-full bg-[var(--accent-cta)]"></span>
-      <span class="h-3 w-3 rounded-full bg-white"></span>
-    </div>
-    <img src="/assets/demo.gif" alt="FARSIGHT demo: scanning a domain from the CLI" class="w-full" loading="lazy" />
+<section id="dashboard" class="section">
+  <div class="heading">
+    <h2>Local dashboard</h2>
+    <a href="/docs/web-ui/">Dashboard guide →</a>
   </div>
-  <h3 class="mb-6 mt-14 text-center font-display text-lg uppercase text-[var(--ink)]">Web Dashboard</h3>
-  <div class="flex flex-col gap-4">
-    <img src="/assets/web-ui-scan.png" alt="FARSIGHT web UI: scan form with live stats" class="brutal-border brutal-shadow w-full" loading="lazy" />
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <img src="/assets/web-ui-graph.png" alt="FARSIGHT web UI: attack surface graph" class="brutal-border brutal-shadow w-full" loading="lazy" />
-      <img src="/assets/web-ui-typosquat.png" alt="FARSIGHT web UI: typosquat watch grid" class="brutal-border brutal-shadow w-full" loading="lazy" />
-    </div>
-    <img src="/assets/web-ui-report.png" alt="FARSIGHT web UI: in-browser report" class="brutal-border brutal-shadow w-full" loading="lazy" />
+  <div class="controls" aria-label="Dashboard previews" role="group" hidden>
+    {views.map(([id, title], i) => <button aria-pressed={i === 0} aria-controls={id}>{title}</button>)}
   </div>
+  {views.map(([id, title, caption]) => (
+    <figure id={id}>
+      <a href={`/assets/web-ui-${id}.png`} aria-label={`Open full-size ${title} preview`}>
+        <img src={`/assets/web-ui-${id}.png`} alt={`Farsight dashboard, ${title}`} loading="lazy" />
+      </a>
+      <figcaption>{caption} Example data.</figcaption>
+    </figure>
+  ))}
 </section>
+<script>
+  const controls = document.querySelector<HTMLElement>('#dashboard .controls')!;
+  const buttons = controls.querySelectorAll('button');
+  function show(selected: HTMLButtonElement) {
+    buttons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button === selected));
+      document.getElementById(button.getAttribute('aria-controls')!)!.hidden = button !== selected;
+    });
+  }
+  buttons.forEach(button => button.addEventListener('click', () => show(button)));
+  show(buttons[0]);
+  controls.hidden = false;
+</script>
+<style>
+  .heading, .controls:not([hidden]) { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .heading { justify-content: space-between; margin-bottom: 2rem; }
+  .controls:not([hidden]) { gap: 0; }
+  button { padding: .9rem clamp(.5rem, 2vw, 1.5rem); color: var(--stone); font: 500 .9rem var(--mono); }
+  button:hover, button[aria-pressed=true] { color: var(--bone); }
+  button[aria-pressed=true] { border-bottom: 2px solid var(--signal); }
+  figure { margin: 0; padding: clamp(.6rem, 3vw, 2.75rem); border: 1px solid var(--line); background: var(--ink); }
+  img { margin: auto; width: 100%; max-height: 38rem; aspect-ratio: 2; object-fit: contain; }
+  figcaption { margin-top: 1rem; color: var(--stone); text-align: center; font: .88rem/1.6 var(--mono); }
+  @media (max-width: 540px) { button { font-size: .73rem; padding-inline: .38rem; } }
+</style>

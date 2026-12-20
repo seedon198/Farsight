@@ -1,44 +1,37 @@
 ---
-const talks = [
-  {
-    logo: '/assets/appsecvillage-logo.png',
-    conference: 'DEFCON 34',
-    venue: 'AppSec Village',
-    date: 'Aug 6–9, 2026',
-    location: 'Las Vegas',
-    status: 'Upcoming',
-    title: 'Farsight: Turning OSINT into Actionable Attack Surface Intelligence',
-    href: 'https://www.appsecvillage.com/events/dc-2026/farsight-turning-osint-into-actionable-attack-surface-intelligence-1206456',
-  },
-  {
-    logo: '/assets/blackhat-logo.png',
-    conference: 'BLACKHAT 2025',
-    venue: 'Arsenal',
-    date: 'Oct 1–2, 2025',
-    location: 'Toronto',
-    status: 'Presented',
-    title: 'Farsight: CLI-Based Recon and Threat Intelligence Framework',
-    href: 'https://www.blackhat.com/sector/2025/arsenal/schedule/index.html#farsight-cli-based-recon-and-threat-intelligence-framework-47707',
-  },
-];
+const schedule = 'https://blackhat.com/asia/arsenal/schedule/index.html#farsight-turning-osint-into-actionable-attack-surface-intelligence-58775';
 ---
-<section class="mx-auto max-w-5xl px-6 py-16 2xl:max-w-6xl">
-  <h2 class="mb-10 text-center font-display text-2xl uppercase text-[var(--ink)]">Talks</h2>
-  <div class="grid gap-6 sm:grid-cols-2">
-    {talks.map((talk) => (
-      <a
-        href={talk.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="brutal-border brutal-shadow flex flex-col items-center gap-4 bg-[var(--surface)] p-6 text-center"
-      >
-        <img src={talk.logo} alt={`${talk.conference} logo`} class="h-16 w-auto" loading="lazy" />
-        <div>
-          <p class="font-display uppercase text-[var(--ink)]">{talk.conference} &middot; {talk.venue}</p>
-          <p class="text-sm text-[var(--ink)]">{talk.date} &bull; {talk.location} &bull; {talk.status}</p>
-        </div>
-        <p class="text-sm text-[var(--ink)]">{talk.title}</p>
-      </a>
-    ))}
-  </div>
+<section class="talks" id="talks" aria-label="Conference talks">
+  <a class="feature" href={schedule}>
+    <div>
+      <p class="label">Selected for Arsenal</p>
+      <h2>Black Hat Asia 2027</h2>
+    </div>
+    <div>
+      <p>Turning OSINT into Actionable Attack Surface Intelligence</p>
+      <p class="details">Adlin Seedon D’Souza · Singapore · 28 Feb – 3 Mar 2027</p>
+    </div>
+    <span aria-hidden="true">↗</span>
+  </a>
+  <details>
+    <summary class="label">Past presentations</summary>
+    <a href="https://www.appsecvillage.com/events/dc-2026/farsight-turning-osint-into-actionable-attack-surface-intelligence-1206456">DEF CON 34 · AppSec Village · Las Vegas, 2026 ↗</a>
+    <a href="https://mohdarif.com/#talks">SecTor · Arsenal · Toronto, 2025 ↗</a>
+  </details>
 </section>
+<style>
+  .feature { display: grid; align-items: center; grid-template-columns: 2fr 3fr auto; gap: 2rem; padding: 2rem 0; text-decoration: none; border-block: 1px solid var(--line); }
+  .feature .label, span { color: var(--signal); }
+  .label { margin-bottom: .4rem; }
+  h2 { font-size: clamp(1.95rem, 3vw, 3rem); }
+  .details { margin-top: .4rem; font: .85rem/1.6 var(--mono); color: var(--stone); }
+  span { font: 2.25rem var(--mono); }
+  summary { cursor: pointer; }
+  details { padding-block: 1.2rem .8rem; }
+  details a { display: block; width: fit-content; margin-block: .8rem; }
+  @media (max-width: 850px) {
+    .feature { grid-template-columns: 1fr auto; gap: 1rem; }
+    .feature div + div { grid-column: 1 / -1; }
+    span { grid-column: 2; grid-row: 1; }
+  }
+</style>

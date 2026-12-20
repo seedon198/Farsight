@@ -1,48 +1,13 @@
-# Security Policy
+# Farsight security policy
 
-## Supported Versions
+The latest [stable release](https://github.com/seedon198/Farsight/releases/latest) receives security support.
 
-We take security seriously and appreciate your efforts to responsibly disclose vulnerabilities.
+## Report a vulnerability privately
 
-| Version | Supported          |
-| ------- | ------------------ |
-| Latest  | :white_check_mark: |
+Use [GitHub's private vulnerability reporting form](https://github.com/seedon198/Farsight/security/advisories/new) or contact [Adlin Seedon D'Souza on LinkedIn](https://www.linkedin.com/in/seedon). Please keep details out of public issues and pull requests until the problem has been addressed.
 
-## Reporting a Vulnerability
+Include the affected version, installation method, a description of the issue, steps to reproduce in a controlled environment, potential impact and any suggested fix. Remove API keys, personal data and real assessment results from examples.
 
-If you discover a security vulnerability, please report it responsibly:
+## What to expect
 
-### 🔒 **For Critical Security Issues:**
-- **DO NOT** open a public GitHub issue
-- **DO NOT** discuss the vulnerability publicly until it's been addressed
-
-### 📧 **How to Report:**
-1. **Email**: Contact via LinkedIn message (preferred)
-2. **LinkedIn**: [https://www.linkedin.com/in/seedon](https://www.linkedin.com/in/seedon)
-3. **Twitter**: [@SeedonD](https://x.com/SeedonD) (for non-critical issues)
-
-### 📝 **What to Include:**
-- Description of the vulnerability
-- Steps to reproduce the issue
-- Potential impact assessment
-- Any suggested fixes (if available)
-
-### ⏱️ **Response Timeline:**
-- **Initial Response**: Within 48 hours
-- **Status Update**: Within 7 days
-- **Resolution**: Varies based on complexity
-
-### 🏆 **Recognition:**
-- Verified vulnerabilities will be credited to the reporter
-- We maintain a responsible disclosure policy
-- Public acknowledgment after the issue is resolved
-
-### 🛡️ **Security Best Practices:**
-- Always use the latest version
-- Regularly update dependencies
-- Follow secure coding practices
-- Enable security alerts and automated updates
-
----
-
-**Note**: This project is maintained by a security researcher. All reports are taken seriously and will be investigated promptly.
+The maintainer aims to respond within 48 hours and provide a status update within seven days. Resolution time depends on the issue's complexity. Reporters receive credit for verified vulnerabilities after resolution. Please mention if you prefer to remain anonymous.

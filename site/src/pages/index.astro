@@ -1,30 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import StatsStrip from '../components/StatsStrip.astro';
 import InstallBlock from '../components/InstallBlock.astro';
 import FeatureGrid from '../components/FeatureGrid.astro';
-import Architecture from '../components/Architecture.astro';
 import DemoSection from '../components/DemoSection.astro';
-import Roadmap from '../components/Roadmap.astro';
 import ConferenceSection from '../components/ConferenceSection.astro';
 import SpeakerSection from '../components/SpeakerSection.astro';
-import Footer from '../components/Footer.astro';
 ---
 <BaseLayout
-  title="FARSIGHT - OSINT & Attack Surface Intelligence"
-  description="A fast, modular CLI recon and threat-intelligence framework. Presenting at DEFCON 34 AppSec Village."
+  title="Farsight | OSINT and attack surface intelligence"
+  description="Farsight connects public records, infrastructure and threat intelligence in a local dashboard and shareable reports. Open source, built in Python."
 >
-  <Header />
-  <Hero />
-  <StatsStrip />
-  <InstallBlock />
-  <FeatureGrid />
-  <Architecture />
-  <DemoSection />
-  <Roadmap />
-  <ConferenceSection />
-  <SpeakerSection />
-  <Footer />
+  <div class="wrap">
+    <Hero />
+    <ConferenceSection />
+    <DemoSection />
+    <FeatureGrid />
+    <InstallBlock />
+    <SpeakerSection />
+  </div>
 </BaseLayout>

@@ -1,82 +1,74 @@
 ---
 title: Getting Started
-description: Install Farsight and run your first scan.
+description: Explore a recorded assessment in the dashboard or install the released CLI.
 section: Start Here
 order: 1
 ---
 
-Farsight is a modular CLI recon and threat-intelligence framework. It maps a target's organization, infrastructure, and exposure — WHOIS, certificate transparency, subdomains, open ports, cloud footprint, leaked credentials, typosquat domains, and relevant news — and writes the results to a Markdown or PDF report. Every data source it uses beyond WHOIS and certificate transparency is optional: Farsight works with zero configuration, and adding API keys unlocks deeper results rather than being required to run at all.
+Farsight brings organization records, public infrastructure, threat intelligence and lookalike domains into a single report. Use it only for systems you own or have explicit permission to assess. Live assessments can contact third parties and send traffic to hosts.
+
+These guides follow the [main branch](https://github.com/seedon198/Farsight). The [latest release](https://github.com/seedon198/Farsight/releases/latest) on PyPI may have fewer features. See the [changelog](https://github.com/seedon198/Farsight/blob/main/CHANGELOG.md) for the differences.
 
 ## Requirements
 
-- **Python 3.10 or newer.** Farsight drops support for anything older; if you're on an older interpreter, the install will simply fail its dependency resolution.
-- On Windows, activate the virtualenv and then use the `python` command, not `python3`. `python3` on Windows frequently resolves to the Microsoft Store Python stub rather than your venv's interpreter, which reports Farsight's dependencies as missing even though `pip install` succeeded cleanly.
+Use Python 3.11.5 or later and a virtual environment. Choose the source checkout for the current dashboard and offline demo, or install the released command line tool from PyPI.
 
-## Install
+## Try the offline demo
 
-The fastest path is PyPI:
+The source checkout includes a recorded `example.com` assessment and screenshots. Once the dependencies are installed, the demo can replay the recording without API keys or a live assessment.
 
-```bash
-pip install farsight-recon
-```
-
-The distribution on PyPI is named `farsight-recon` (the plain `farsight` name was already taken), but it installs the same `farsight` command — nothing about how you invoke it changes.
-
-With [Poetry](https://python-poetry.org/):
-
-```bash
-poetry add farsight-recon
-```
-
-Or run from source, if you want to modify the tool or track `dev`:
+### macOS and Linux
 
 ```bash
 git clone https://github.com/seedon198/Farsight.git
 cd Farsight
-python3 -m venv venv
-source venv/bin/activate      # macOS/Linux
-# venv\Scripts\activate       # Windows (cmd)
-# venv\Scripts\Activate.ps1   # Windows (PowerShell)
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-When running from source, swap `farsight` for `python -m farsight` in every command in this documentation.
+### Windows PowerShell
 
-## Your first scan
+```powershell
+git clone https://github.com/seedon198/Farsight.git
+cd Farsight
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### Start the dashboard
+
+Run these commands in the activated environment on any platform.
 
 ```bash
-farsight scan example.com
+python -m pip install -r requirements-web.txt
+python -m farsight web --demo
 ```
 
-With no flags, this runs only the **Organization Discovery** and **Recon & Asset Discovery** modules (they're always enabled — see [CLI Reference](/docs/cli-reference/) for why) and writes `./report.md`. That's deliberately the minimal, fast path: WHOIS, certificate transparency, passive DNS, DNS enumeration, subdomain discovery, and a port scan, with no API keys and no destructive traffic against the target.
+1. Open [the dashboard](http://127.0.0.1:8000/) and confirm the **Demo mode** banner is visible. The recording sets the domain automatically.
+2. Select **Start Scan** to replay the six modules. Watch the graph and summary counts update.
+3. Select a card in Typosquat Watch to compare recorded screenshots. Download the [Markdown report](/docs/reports/) once the replay finishes.
 
-To bring in everything the tool can do:
+The [dashboard](/docs/web-ui/) has no authentication. Keep it on loopback. Stop the server with `Ctrl+C`.
+
+## Install
+
+For the released CLI, install [`farsight-recon`](https://pypi.org/project/farsight-recon/) in a fresh virtual environment outside the source checkout.
 
 ```bash
-farsight scan example.com --all --verbose
+python -m pip install farsight-recon
+farsight version
+farsight --help
 ```
 
-`--all` enables every module (adds Extended Attack Surface, Threat Intelligence, Typosquatting Detection, and News Monitoring on top of the two always-on modules), and `--verbose` prints a live, color-coded summary per module plus which of the optional API providers are currently configured.
-
-<div class="cast-player" data-src="/assets/docs/casts/scan-basic.cast" data-cols="84" data-rows="34"></div>
+Poetry users can add the dependency with `poetry add farsight-recon`. From a source checkout, use `python -m farsight` in place of `farsight`.
 
 ## Adding API keys (optional)
 
-Every third-party provider Farsight can use — Shodan, Censys, SecurityTrails, VirusTotal, IntelX, LeakPeek, Crunchbase, GrayHatWarfare, FullHunt, Netlas, ZoomEye, Onyphe — is opt-in. Copy `.env.example` to `.env` in your working directory and fill in whichever keys you have; Farsight auto-loads it via `python-dotenv` on startup. See [Configuration & API Keys](/docs/configuration/) for the full provider table and what each one unlocks.
-
-## The web UI
-
-If you'd rather watch a scan run in a browser than read a terminal scroll by, install the optional web extra:
-
-```bash
-pip install -r requirements-web.txt
-python -m farsight web
-```
-
-This opens `http://127.0.0.1:8000` with live per-module progress over a WebSocket, running stat tiles, an attack-surface graph, and an in-browser report. It binds to loopback only and has no authentication, so don't expose it beyond your own machine. See the [Web UI Guide](/docs/web-ui/) for a full tour.
+Farsight works without API keys. [Configuration and API keys](/docs/configuration/) lists supported providers and explains how local settings work. Keep `.env`, reports and screenshots private.
 
 ## Where to go next
 
-- [CLI Reference](/docs/cli-reference/) — every flag `scan` and `web` support
-- [Architecture](/docs/architecture/) — how a scan actually flows through the module pipeline
-- Module deep-dives — [Organization Discovery](/docs/module-org-discovery/), [Recon & Asset Discovery](/docs/module-recon/), [Extended Attack Surface](/docs/module-attack-surface/), [Threat Intelligence](/docs/module-threat-intel/), [Typosquatting Detection](/docs/module-typosquat/), [News Monitoring](/docs/module-news/)
+- See the [CLI reference](/docs/cli-reference/) for commands and output options.
+- Read [Architecture](/docs/architecture/) to see how the modules share data.
+- Browse [organization discovery](/docs/module-org-discovery/), [asset discovery](/docs/module-recon/), [extended attack surface](/docs/module-attack-surface/), [threat intelligence](/docs/module-threat-intel/), [typosquatting detection](/docs/module-typosquat/) and [news monitoring](/docs/module-news/).
+- Check [troubleshooting](/docs/faq/) for common installation and report questions.

@@ -1,8 +1,14 @@
-# Contributors
+# Farsight contributors
 
+Thanks to everyone who contributes to Farsight and presents it to the security community.
 
-| Name  | LinkedIn | Github | Location |
-| ----- | -------- | ------ | -------- |
-| Adlin Seedon D'Souza | [seedon](https://www.linkedin.com/in/seedon/) | [seedon198](https://github.com/seedon198/) | Bengaluru, India |
-| Madhu M Jadhav | [Madhu](https://www.linkedin.com/in/madhu-mj/) | [mmj0x0](https://github.com/mmj0x0) | Bengaluru, India |
-| Mohd Arif | [Mohd Arif](https://www.linkedin.com/in/mohd--arif/) | [Zero0x00](https://github.com/Zero0x00) | California, USA |
+| Name | Links |
+| --- | --- |
+| Adlin Seedon D'Souza | [GitHub](https://github.com/seedon198) · [LinkedIn](https://www.linkedin.com/in/seedon/) |
+| Madhu M Jadhav | [GitHub](https://github.com/mmj0x0) · [LinkedIn](https://www.linkedin.com/in/madhu-mj/) |
+| Mohd. Arif | [GitHub](https://github.com/Zero0x00) · [LinkedIn](https://www.linkedin.com/in/mohd--arif/) |
+| Sai Vernekar | |
+| Prashant KV | [LinkedIn](https://www.linkedin.com/in/prashant-v-99018999/) |
+| Rohit Hadge | [LinkedIn](https://www.linkedin.com/in/rohithadge/) |
+
+See the [contribution guide](CONTRIBUTING.md) to get involved.

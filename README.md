@@ -1,193 +1,70 @@
-<div align="center">
+[![Farsight by HexGuard Security](https://raw.githubusercontent.com/seedon198/Farsight/main/.github/assets/farsight-banner.svg)](https://farsight.click/)
 
-<table>
-<tr>
-<td align="center" width="50%">
+# Farsight
 
-### DEFCON 34 - AppSec Village 2026
+Farsight helps security teams review their public attack surface. It brings domain records, infrastructure, lookalike sites and threat intelligence into one report. Work in the terminal or follow the results in a local dashboard.
 
-<a href="https://www.appsecvillage.com/events/dc-2026/farsight-turning-osint-into-actionable-attack-surface-intelligence-1206456">
-<img src="https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/appsecvillage-logo.png" alt="AppSec Village" height="64"/>
-</a>
+[Website](https://farsight.click/) · [Documentation](https://farsight.click/docs/) · [PyPI](https://pypi.org/project/farsight-recon/) · [Releases](https://github.com/seedon198/Farsight/releases) · [Brand kit](https://github.com/HexGuard-Security/farsight-brand)
 
-<sub>🗓️ Aug 6–9, 2026 &nbsp;•&nbsp; Las Vegas &nbsp;•&nbsp; Presented</sub>
+> **Selected for Black Hat Asia 2027 Arsenal**
+>
+> [Adlin Seedon D'Souza](https://github.com/seedon198) will present [Farsight: Turning OSINT into Actionable Attack Surface Intelligence](https://blackhat.com/asia/arsenal/schedule/index.html#farsight-turning-osint-into-actionable-attack-surface-intelligence-58775) at Marina Bay Sands, Singapore. The conference runs February 28–March 3, 2027.
 
-**[Farsight: Turning OSINT into Actionable Attack Surface Intelligence](https://www.appsecvillage.com/events/dc-2026/farsight-turning-osint-into-actionable-attack-surface-intelligence-1206456)**
+## Try the offline demo
 
-</td>
-<td align="center" width="50%">
-
-### BlackHat Sector 2025
-
-<a href="https://www.blackhat.com/sector/2025/arsenal/schedule/index.html#farsight-cli-based-recon-and-threat-intelligence-framework-47707">
-<img src="https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/blackhat-logo.png" alt="Black Hat" height="64"/>
-</a>
-
-<sub>🎯 Oct 1–2, 2025 &nbsp;•&nbsp; Toronto &nbsp;•&nbsp; Presented</sub>
-
-**[Arsenal: CLI-Based Recon and Threat Intelligence Framework](https://www.blackhat.com/sector/2025/arsenal/schedule/index.html#farsight-cli-based-recon-and-threat-intelligence-framework-47707)**
-
-</td>
-</tr>
-</table>
-
-</div>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/logo.svg" alt="FARSIGHT Logo" width="100%"/>
-</p>
-
-# FARSIGHT
-
-[![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python)](https://python.org)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/seedon198/Farsight?style=for-the-badge&cacheSeconds=3600)](https://github.com/seedon198/Farsight/stargazers)
-[![CI](https://img.shields.io/github/actions/workflow/status/seedon198/Farsight/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/seedon198/Farsight/actions)
-[![Last Commit](https://img.shields.io/github/last-commit/seedon198/Farsight?style=for-the-badge)](https://github.com/seedon198/Farsight/commits/main)
-[![Documentation](https://img.shields.io/badge/docs-farsight.click-ff3b30?style=for-the-badge)](https://farsight.click/docs/)
-
-**A fast, modular CLI recon and threat-intelligence framework. Works with or without API keys.**
-
-📖 **Full documentation, architecture, module internals, and a web UI tour: [farsight.click/docs](https://farsight.click/docs/)**
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/demo.gif" alt="FARSIGHT demo: scanning a domain from the CLI" width="100%"/>
-</p>
-
-## Features
-
-- **Organization Discovery:** WHOIS, certificate transparency, passive DNS, related domains, acquisitions (M&A) via Wikidata, news, and optional Crunchbase
-- **Recon & Asset Discovery:** DNS enumeration, subdomain discovery, async port scanning
-- **Extended Attack Surface:** ASN/netblock discovery, AWS/Azure/GCP cloud-IP tagging, exposed storage bucket search, and Shodan/FullHunt/Netlas/ZoomEye/Onyphe org/keyword search -- finds company-owned assets certificate transparency alone won't surface
-- **Threat Intelligence:** leak detection, credential exposure, dark web mentions, email reputation
-- **Typosquatting Detection:** domain permutation, content similarity, risk scoring
-- **News Monitoring:** relevance-scored news tracking across multiple sources
-- **Reporting:** Markdown and PDF output with executive summaries
-- **API-optional:** works out of the box; add keys (Shodan, Censys, VirusTotal, ...) for deeper results
-
-## Install
-
-```bash
-pip install farsight-recon
-```
-
-(The PyPI distribution is named `farsight-recon` since `farsight` was already taken, but it installs the same `farsight` command.)
-
-With [Poetry](https://python-poetry.org/):
-
-```bash
-poetry add farsight-recon
-```
-
-Or run from source:
+Explore a recorded assessment of `example.com` without API keys or a live scan. From a fresh checkout, use Python 3.11.5 or later in a virtual environment.
 
 ```bash
 git clone https://github.com/seedon198/Farsight.git
 cd Farsight
-python3 -m venv venv
-source venv/bin/activate  # macOS/Linux
-# venv\Scripts\activate    # Windows (cmd)
-# venv\Scripts\Activate.ps1  # Windows (PowerShell)
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-web.txt
+python -m farsight web --demo
 ```
 
-Requires Python 3.10+. After activation, use the `python` command (not `python3`) to run FARSIGHT - on Windows, `python3` often resolves to the Microsoft Store Python stub instead of your venv, which will report modules as missing even though `pip install` succeeded.
+On Windows, create the environment with `py -m venv .venv` and activate it in PowerShell with `.\.venv\Scripts\Activate.ps1`. Run the last two commands with `python`.
 
-## Usage
+Open [the local dashboard](http://127.0.0.1:8000/), check for the **Demo mode** banner and select **Start Scan** to replay the recording. Watch the graph populate, compare lookalike domains and download the Markdown report. The dashboard has no authentication. Keep it on loopback.
+
+[![The Farsight dashboard graph connects a domain to its subdomains and lookalikes](https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-graph.png)](https://farsight.click/docs/web-ui/)
+
+Dashboard previews use illustrative data. [Dashboard tour](https://farsight.click/docs/web-ui/) · [Lookalike comparison](https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-typosquat.png) · [Report preview](https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-report.png) · [CLI reference](https://farsight.click/docs/cli-reference/)
+
+## Install the released CLI
+
+Install [`farsight-recon`](https://pypi.org/project/farsight-recon/) in a Python virtual environment. It provides the `farsight` command.
 
 ```bash
-# Basic scan (org discovery + recon)
-farsight scan example.com
-
-# Everything, verbose
-farsight scan example.com --all --verbose
-
-# Specific modules, PDF output
-farsight scan example.com -m org -m threat --output report.pdf
-
-# Include extended attack surface discovery (ASN/netblock/cloud/bucket search)
-farsight scan example.com --attack-surface --verbose
+python -m pip install farsight-recon
+farsight version
+farsight --help
 ```
 
-Running from source instead of a pip install? Swap `farsight` for `python -m farsight` in any command above.
+The [documentation](https://farsight.click/docs/) follows the repository's `main` branch. Check the [changelog](https://github.com/seedon198/Farsight/blob/main/CHANGELOG.md) for features that have yet to ship on PyPI. From a source checkout, use `python -m farsight` in place of `farsight`.
 
-Run `farsight scan --help` for the full option list.
+**Only assess systems you own or have explicit permission to test.** Live assessments can contact external services and send traffic to hosts. Treat reports and screenshots as sensitive.
 
-## Web UI
+## What the report covers
 
-A local-only web UI wraps the same scan modules with a live-progress browser view:
+| Review question | Where to look |
+| --- | --- |
+| Which domains and subsidiaries may belong to the organization? | [Organization discovery](https://farsight.click/docs/module-org-discovery/) |
+| Which services and email security settings need review? | [Recon and asset discovery](https://farsight.click/docs/module-recon/) |
+| Which network ranges and cloud resources appear related? | [Extended attack surface](https://farsight.click/docs/module-attack-surface/) |
+| Are there signs of data exposure? | [Threat intelligence](https://farsight.click/docs/module-threat-intel/) |
+| Which similar domains could impersonate the brand? | [Typosquatting detection](https://farsight.click/docs/module-typosquat/) |
+| What recent coverage provides context? | [News monitoring](https://farsight.click/docs/module-news/) |
 
-```bash
-pip install -r requirements-web.txt
-python -m farsight web
-```
+Farsight works without API keys. [Optional providers](https://farsight.click/docs/configuration/) affect coverage. Confirm ownership and findings before acting on them. [Reports](https://farsight.click/docs/reports/) include an executive summary and details for each module. Markdown is the default format. The source checkout also supports styled PDF export with Playwright and Chromium.
 
-Opens a browser at `http://127.0.0.1:8000` with real-time module progress, live stats, and an in-browser report with Markdown/PDF download. Binds to loopback only - there's no authentication, so don't expose it beyond your own machine. Run `python -m farsight web --help` for options.
+## Past presentations
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-scan.png" alt="FARSIGHT web UI: scan form with live stats" width="100%"/>
-</p>
+- **DEF CON 34 · AppSec Village** · Las Vegas, August 7, 2026 · [Turning OSINT into Actionable Attack Surface Intelligence](https://www.appsecvillage.com/events/dc-2026/farsight-turning-osint-into-actionable-attack-surface-intelligence-1206456)
+- **SecTor 2025 · Arsenal** · Toronto, October 2, 2025 · [CLI-Based Recon and Threat Intelligence Framework](https://mohdarif.com/#talks)
 
-<table>
-<tr>
-<td width="55%"><img src="https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-graph.png" alt="FARSIGHT web UI: attack surface graph"/></td>
-<td width="45%"><img src="https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-typosquat.png" alt="FARSIGHT web UI: typosquat watch grid"/></td>
-</tr>
-</table>
+## Community
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/seedon198/Farsight/main/docs/assets/web-ui-report.png" alt="FARSIGHT web UI: in-browser report" width="100%"/>
-</p>
+Meet the [contributors](https://github.com/seedon198/Farsight/blob/main/CONTRIBUTORS.md), read the [contributing guide](https://github.com/seedon198/Farsight/blob/main/CONTRIBUTING.md) or [report a vulnerability privately](https://github.com/seedon198/Farsight/security/policy).
 
-## API Keys (optional)
-
-FARSIGHT works with zero configuration -- every source below is optional and just unlocks deeper results from that provider. Copy [`.env.example`](.env.example) to `.env` and fill in whichever keys you have.
-
-```bash
-export FARSIGHT_SHODAN_API_KEY="..."
-export FARSIGHT_CENSYS_API_KEY="..."
-export FARSIGHT_SECURITYTRAILS_API_KEY="..."
-export FARSIGHT_VIRUSTOTAL_API_KEY="..."
-export FARSIGHT_INTELX_API_KEY="..."
-export FARSIGHT_LEAKPEEK_API_KEY="..."
-export FARSIGHT_CRUNCHBASE_API_KEY="..."
-export FARSIGHT_GRAYHATWARFARE_API_KEY="..."
-export FARSIGHT_FULLHUNT_API_KEY="..."
-export FARSIGHT_NETLAS_API_KEY="..."
-export FARSIGHT_ZOOMEYE_API_KEY="..."
-export FARSIGHT_ONYPHE_API_KEY="..."
-```
-
-| Key | Used for | Why add it |
-|---|---|---|
-| `FARSIGHT_SHODAN_API_KEY` | Recon: internet-wide host/device search; attack surface: org/keyword search | Surfaces exposed services and banners for the target's hosts beyond an active port scan; also powers `org:`/keyword search for assets certificate transparency never surfaces |
-| `FARSIGHT_CENSYS_API_KEY` | Recon: host and certificate search | Cross-checks Shodan-style host data; certificate search needs a paid/org Censys tier |
-| `FARSIGHT_SECURITYTRAILS_API_KEY` | Org discovery: subdomains and org-wide domain search | Finds subdomains and related domains beyond what crt.sh and passive DNS surface for free |
-| `FARSIGHT_VIRUSTOTAL_API_KEY` | Recon: subdomain enumeration | Adds another passive subdomain source alongside crt.sh, RapidDNS, and DNSDB |
-| `FARSIGHT_INTELX_API_KEY` | Threat intel: dark web mentions, phonebook, documents | Without it, dark web checks fall back to a weaker free method; with it you get IntelX's phonebook and document search too |
-| `FARSIGHT_LEAKPEEK_API_KEY` | Threat intel: leaked credential search | Checks discovered emails against known breach data |
-| `FARSIGHT_CRUNCHBASE_API_KEY` | Org discovery: acquisitions (M&A) | Crunchbase has had no free tier since ~2020, so this is paid/opt-in; acquisition discovery already works without it via free Wikidata + news sources, this just adds a third, higher-confidence source |
-| `FARSIGHT_GRAYHATWARFARE_API_KEY` | Attack surface: exposed S3/Azure/GCS/DigitalOcean bucket search | Finds publicly exposed cloud storage buckets matching the target org/subsidiary names; free tier caps daily query volume, so the module budgets queries per scan |
-| `FARSIGHT_FULLHUNT_API_KEY` | Attack surface: organization-based host search | A second, purpose-built attack-surface engine to cross-check Shodan's org/keyword results against |
-| `FARSIGHT_NETLAS_API_KEY` | Attack surface: organization-based host search | Another Shodan/Censys-style internet scan engine, broadening host coverage beyond a single source |
-| `FARSIGHT_ZOOMEYE_API_KEY` | Attack surface: organization-based host search | Adds coverage of Chinese-hosted infrastructure that Western-centric scanners see less of |
-| `FARSIGHT_ONYPHE_API_KEY` | Attack surface: organization-based host search | Aggregates internet-scan and threat-intel data as a fifth cross-check source |
-
-The attack surface module's ASN/netblock discovery (via BGPView and bgp.he.net, enriched with RIPEstat) and AWS/Azure/GCP cloud-IP tagging (via the providers' own published IP ranges) run automatically with **none of the five keys above configured** -- they're free and keyless, and already surface company-owned netblocks and cloud-hosted assets that never carry a matching certificate hostname. The keys just add more org/keyword search sources on top.
-
-## Development
-
-```bash
-pip install -r requirements-dev.txt
-pytest tests/
-```
-
-Contributions welcome: fork, branch, open a PR.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-
-## Disclaimer
-
-For authorized security assessments only. Always get permission before scanning a domain or network you don't own.
+Farsight code is available under the [MIT License](https://github.com/seedon198/Farsight/blob/main/LICENSE). The Farsight name and logo follow the [HexGuard Security brand guidelines and license](https://github.com/HexGuard-Security/farsight-brand).

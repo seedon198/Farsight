@@ -4,6 +4,25 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+### Added
+- Extended Attack Surface results in the CLI, dashboard and reports.
+- Acquisition and subsidiary information in Organization Discovery.
+- Dashboard graph controls, side-by-side screenshot comparisons and bundled demo images.
+- A documentation site at [farsight.click/docs](https://farsight.click/docs/) and a [Farsight brand kit](https://github.com/HexGuard-Security/farsight-brand).
+
+### Changed
+- Updated the project identity across the website, dashboard, reports and README.
+- Raised the minimum Python version for source installations to 3.11.5 to support patched dependencies. The published 2.0.0 release is unchanged.
+- Bundled dashboard fonts for offline use and removed the unused ReportLab dependency.
+- Updated CI, package metadata and documentation checks.
+- Added the Black Hat Asia 2027 Arsenal selection to the conference history.
+- PDF export now uses Playwright and Chromium for styled tables and a table of contents. The CLI supports a separate `--pdf` flag.
+
+### Fixed
+- Demo replay fills in its domain automatically and uses local screenshots.
+- Typosquatting scores stay within 0–100 and content comparison uses the assessed site's text.
+- Blank provider keys count as unconfigured. Transient network failures and slow data sources are handled separately.
+
 ## [2.0.0] - 2026-07-16
 
 Stable release, superseding the 2.0.0-beta.1/beta.2 pre-releases below. First version published to PyPI (`pip install farsight-recon`).

@@ -1,15 +1,19 @@
----
----
-<footer class="mt-10 border-t-[3px] border-[var(--ink)] px-6 py-10 text-center text-sm text-[var(--ink)]">
-  <div class="mb-4 flex flex-wrap justify-center gap-3">
-    <img src="https://img.shields.io/github/stars/seedon198/Farsight?style=for-the-badge&cacheSeconds=3600" alt="GitHub stars" />
-    <img src="https://img.shields.io/github/actions/workflow/status/seedon198/Farsight/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI status" />
+<footer>
+  <div class="wrap">
+    <a href="https://hexguard.net/research/farsight/">Farsight by HexGuard Security ↗</a>
+    <nav aria-label="Footer">
+      <a href="/docs/">Docs</a>
+      <a href="/#talks">Talks</a>
+      <a href="/#contributors">Contributors</a>
+      <a href="https://github.com/seedon198/Farsight/issues">Issues</a>
+      <a href="https://github.com/seedon198/Farsight/blob/main/LICENSE">MIT license</a>
+      <a href="https://github.com/HexGuard-Security/farsight-brand">Brand kit</a>
+    </nav>
   </div>
-  <p>
-    <a href="https://github.com/seedon198/Farsight/blob/main/LICENSE" class="underline-offset-4 hover:underline">MIT License</a>
-    &middot;
-    <a href="https://github.com/seedon198/Farsight/issues" class="underline-offset-4 hover:underline">Issues</a>
-    &middot;
-    <a href="https://github.com/seedon198/Farsight/blob/main/CONTRIBUTORS.md" class="underline-offset-4 hover:underline">Contributors</a>
-  </p>
 </footer>
+<style>
+  footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
+  .wrap, nav { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; }
+  a { text-decoration: none; font: .82rem var(--mono); }
+  nav a { color: var(--stone); }
+</style>

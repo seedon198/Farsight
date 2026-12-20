@@ -1,0 +1,53 @@
+---
+// Polar coordinates keep each point and its connecting lines on the same orbit.
+const nodes = [
+  [120, -112], [120, -37], [120, 29], [120, 97], [120, 157],
+  [174, -141], [174, -85], [174, -18], [174, 49], [174, 130],
+  [222, -159], [222, -57], [222, 9], [222, 65], [222, 151],
+  [264, -28], [264, 25], [264, 198],
+].map(([radius, angle]) => {
+  const radians = (Math.PI / 180) * angle;
+  return { x: radius * Math.cos(radians), y: radius * Math.sin(radians) };
+});
+const connections = [
+  [0,5,10,17], [0,6,11,1,7,12,2,8,13,3,9,14,4,5],
+  [11,15,7], [12,16,8], [4,10], [5,6], [1,2], [3,4],
+];
+const signals = [0, 7, 9, 11, 16];
+---
+<svg viewBox="-300 -250 600 500" aria-hidden="true" fill="none">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".85" fill="#4d4840"/>
+    </pattern>
+  </defs>
+  <rect width="592" height="480" x="-296" y="-240" fill="url(#dots)"/>
+  <g stroke="#4d4840">
+    <path d="M-290 0H290 M0 -240V240" stroke-dasharray="4 6"/>
+    <circle r="120" />
+    <circle r="174" stroke-dasharray="2 4" />
+    <circle r="222" />
+    {Array.from({length: 120}, (_, i) => (
+      <path transform={`rotate(${i * 3})`} d={i % 5 ? 'M229 0h4' : 'M226 0h12'} stroke={i % 5 ? '#4d4840' : '#a39c90'}/>
+    ))}
+  </g>
+  <g stroke="#a39c90" stroke-opacity=".72">
+    {connections.map(route => (
+      <polyline points={route.map(i => `${nodes[i].x},${nodes[i].y}`).join(' ')}/>
+    ))}
+    {nodes.slice(0,5).map(({x,y}) => <path d={`M0 0L${x} ${y}`}/>)}
+  </g>
+  {nodes.map(({x,y}, i) => (
+    <g transform={`translate(${x} ${y})`} fill={signals.includes(i) ? '#ff5a1f' : '#ede9e1'}>
+      {signals.includes(i) && <circle r="13" fill="black" stroke="#ff5a1f"/>}
+      <circle r={signals.includes(i) ? 6 : 5} stroke="#000" stroke-width="2"/>
+    </g>
+  ))}
+  <circle r="103" fill="black" />
+  <image href="/assets/mark.svg" x="-95" y="-83.22" width="190" height="166.44"/>
+  <path d="M-292 -230h14m-7 -7v14 M278 -230h14m-7 -7v14 M-292 230h14m-7 -7v14 M278 230h14m-7 -7v14" stroke="#a39c90"/>
+</svg>
+<style>
+  svg { width: 100%; }
+  @media (max-width: 850px) { svg { margin: auto; width: min(82%, 24rem); } }
+</style>

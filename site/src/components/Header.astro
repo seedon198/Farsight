@@ -1,13 +1,23 @@
 ---
-const navLinks = [{ href: '/docs/', label: 'Docs' }];
+const docs = Astro.url.pathname.startsWith('/docs/');
 ---
-<header class="sticky top-0 z-50 flex items-center justify-between border-b-[3px] border-[var(--ink)] bg-[var(--surface)] px-6 py-3">
-  <a href="/" class="flex items-center gap-2">
-    <span class="surface-primary brutal-border brutal-shadow font-display px-4 py-2 text-sm uppercase tracking-wide">Farsight</span>
-  </a>
-  <nav class="flex items-center gap-6">
-    {navLinks.map((link) => (
-      <a href={link.href} class="surface-cta brutal-border brutal-shadow font-display px-5 py-2.5 text-sm uppercase">{link.label}</a>
-    ))}
-  </nav>
+<header>
+  <div class="wrap">
+    <a href="/"><img class="logo" src="/assets/logo.svg" alt="Farsight home" /></a>
+    <nav aria-label="Main">
+      <a class="desktop" href="/#dashboard">Dashboard</a>
+      <a class="desktop" href="/#talks">Talks</a>
+      <a href="/docs/" aria-current={docs ? 'location' : undefined}>Docs</a>
+      <a href="https://github.com/seedon198/Farsight">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
 </header>
+<style>
+  header { border-bottom: 1px solid var(--line); }
+  .wrap, nav { display: flex; align-items: center; justify-content: space-between; }
+  .wrap { height: clamp(4.25rem, 6vw, 5.25rem); }
+  nav { gap: clamp(1rem, 3vw, 2.75rem); font: 500 .875rem var(--mono); }
+  a { text-decoration: none; }
+  [aria-current], span { color: var(--signal); }
+  @media (max-width: 680px) { .desktop { display: none; } nav { font-size: .8rem; } }
+</style>

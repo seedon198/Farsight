@@ -1,24 +1,33 @@
 ---
+import OrbitalMap from './OrbitalMap.astro';
 ---
-<section class="mx-auto flex max-w-5xl flex-col items-center gap-6 px-6 pt-16 pb-16 text-center 2xl:max-w-6xl">
-  <h1 class="font-display text-4xl uppercase leading-tight text-[var(--ink)] sm:text-5xl 2xl:text-6xl">
-    Turning OSINT into Actionable Intel
-  </h1>
-  <p class="max-w-2xl text-lg text-[var(--ink)]">
-    A fast, modular recon and threat-intel framework you run from a terminal - not a dashboard you have to babysit.
-  </p>
-  <div class="flex flex-wrap justify-center gap-4">
-    <a
-      href="https://github.com/seedon198/Farsight"
-      class="surface-cta brutal-border brutal-shadow font-display px-5 py-2.5 text-sm uppercase"
-    >
-      View on GitHub
-    </a>
-    <a
-      href="#install"
-      class="brutal-border brutal-shadow bg-[var(--surface)] px-5 py-2.5 font-display text-sm uppercase text-[var(--ink)]"
-    >
-      Quickstart
-    </a>
+<section class="hero" aria-labelledby="headline">
+  <div>
+    <p class="label"><span></span> Open source &nbsp; / &nbsp; Python 3.11.5+</p>
+    <h1 id="headline">Attack surface<br />intelligence</h1>
+    <p class="lead">Farsight connects domain records, cloud assets and threat intelligence. Review your public footprint in the terminal or a local dashboard.</p>
+    <div class="actions">
+      <a class="button" href="/docs/">Get started <span aria-hidden="true">→</span></a>
+      <a class="label" href="#dashboard">Explore dashboard <span aria-hidden="true">↓</span></a>
+    </div>
   </div>
+  <OrbitalMap />
 </section>
+<style>
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 2%; padding-block: clamp(3.5rem, 4.8vw, 4.75rem); }
+  h1 { font-size: min(6.65vw, 5.75rem); line-height: .92; letter-spacing: -.034em; margin: 1.6rem 0; }
+  .lead { font-size: clamp(1.05rem, 1.43vw, 1.25rem); max-width: 30rem; }
+  .label span { color: var(--signal); }
+  p.label span { display: inline-block; background: var(--signal); width: .6rem; height: .6rem; margin-right: .45rem; }
+  .actions { margin-top: 2.1rem; display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap; }
+  .actions a { margin: 0; text-decoration: none; }
+  .actions .label { color: var(--bone); }
+  .actions .label:hover { color: var(--signal); }
+  @media (max-width: 850px) {
+    .hero { grid-template-columns: 1fr; gap: 2.25rem; padding-bottom: 2.5rem; }
+    h1 { font-size: min(12.4vw, 5.6rem); }
+    .actions { gap: 1.1rem; }
+    .actions a { font-size: .72rem; letter-spacing: .045em; }
+    .button { padding-inline: 1rem; gap: .5rem; }
+  }
+</style>

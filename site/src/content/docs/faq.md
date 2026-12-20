@@ -1,50 +1,46 @@
 ---
 title: FAQ & Troubleshooting
-description: Common questions and fixes.
+description: Common questions about installation, the offline demo and report quality.
 section: Help
 order: 1
 ---
 
-## `farsight` reports missing modules right after I installed it (Windows)
+## Why does a command differ from the documentation?
 
-You're almost certainly running `python3` instead of `python` inside your activated virtualenv. On Windows, `python3` frequently resolves to the Microsoft Store Python stub rather than your venv's interpreter, even after `pip install` succeeded cleanly against the venv. Activate the venv, then use `python -m farsight ...` (or just the installed `farsight` command) — not `python3`.
+These guides follow [the source repository](https://github.com/seedon198/Farsight). The published package can lag behind `main`. Use `farsight version`, check the installed command's `--help` output and compare it with the [release notes](https://github.com/seedon198/Farsight/releases). The [changelog](https://github.com/seedon198/Farsight/blob/main/CHANGELOG.md) separates unreleased changes from published versions.
 
-## The Extended Attack Surface panel/section is completely empty
+## Why does Windows report missing modules after installation?
 
-This is often correct behavior, not a bug: a target with no BGP-announced infrastructure of its own and no public AWS/Azure/GCP footprint will legitimately produce empty ASN, netblock, and bucket tables. It can also mean the free BGPView API (or its bgp.he.net fallback) was unreachable from your network at scan time — check the verbose CLI output or the web server logs for `BGPView search unavailable` messages. Neither case needs an API key to fix; the keyless discovery path (see [Extended Attack Surface](/docs/module-attack-surface/)) is what's failing to reach the network, not a missing credential.
+Inside your activated virtual environment, use `python -m pip` for package installation and `python -m farsight` to run the tool. The `python3` alias can point to a different interpreter on Windows. See [Getting Started](/docs/getting-started/) for the PowerShell commands.
 
-## News Monitoring results look suspiciously generic or repetitive
+## Do I need API keys?
 
-Check whether the `gnews` library is actually installed and importable. If it isn't, Farsight silently falls back to **fabricated placeholder articles** (explicitly labeled as such in the source) so the module still returns something — see [News Monitoring](/docs/module-news/). `gnews` is a core dependency, so this should only happen in an unusual environment where its install failed; `pip install gnews` fixes it. The web UI's health endpoint reports `gnews_available` directly, and shows a warning banner when the fallback is active.
+No. The demo uses a bundled recording. In live assessments, [optional providers](/docs/configuration/) affect coverage. Treat an empty panel as an absence of results. Missing data, unavailable providers and partial failures can all leave it empty.
 
-## A typosquat/threat-intel scan is taking a very long time
+## Why does the demo keep showing example.com?
 
-Typosquat detection resolves every generated candidate domain via DNS, and higher `--depth` generates dramatically more candidates (dictionary-based fuzzing kicks in at depth 3). On a network with slow or unreliable DNS resolution, this is the single biggest contributor to scan time — each failed lookup can cost several seconds in retries. If you need a faster scan, drop `--depth` to 1 or omit `--typosquat`/`--all`.
+The recording sets the domain and determines the available results. A **Demo mode** banner identifies the replay. The [dashboard guide](/docs/web-ui/#demo-mode) explains how saved screenshots and reports work.
 
-## Port scanning seems slow or limited
+## Why does the dashboard say a scan is already running?
 
-Farsight prefers `masscan` if it's installed, but masscan needs elevated privileges (`sudo` or `setcap` on Linux) for raw sockets — if it can't get them, or isn't installed at all, Farsight transparently falls back to a pure-Python async socket scanner, which works everywhere but is slower. This is intentional graceful degradation, not a misconfiguration to fix, unless you specifically want masscan's speed.
+The server handles one assessment at a time, including replays. Wait for the current run to finish before starting another. See [Concurrency and safety](/docs/architecture/#concurrency-and-safety).
 
-## Why doesn't a configured Censys key return certificate search results?
+## Can I share the dashboard over my network?
 
-Censys's certificate search endpoint requires a paid/organization API tier — free personal-access-token accounts get a 403. Farsight detects this and skips the call outright (logging why) rather than retrying a request that can never succeed on a free key. Censys *host* search (used in Recon at depth ≥2) is unaffected and works on a free key.
+Keep the dashboard on loopback. It has no authentication. Anyone who can reach it may be able to see sensitive information. For a presentation, share a window showing the [bundled demo](/docs/getting-started/#try-the-offline-demo).
 
-## The web UI rejected my scan with "a scan is already in progress"
+## Why is a screenshot missing?
 
-The web UI intentionally allows only one concurrent scan (see [Architecture](/docs/architecture/#concurrency-and-safety)) — this isn't a bug, it's because scan-level settings like timeout and concurrency are held in shared, non-concurrency-safe config state. Wait for the running scan to finish (or restart the server) before starting another.
+The demo only shows images saved with the recording. The dashboard has no live fallback for missing demo images. Outside demo mode, screenshots require Playwright and Chromium, and a page may still be unavailable.
 
-## Can I expose the web UI to my network / a team?
+## Why is Download PDF missing?
 
-Not safely as-is. It has **no authentication** by design — it's meant for a single presenter on their own machine. Farsight prints a warning if you bind `--host` to anything other than loopback, but the warning doesn't add any actual access control.
+The current source checkout renders tables through Chromium. The PDF download appears only if conversion succeeds. Check the [PDF export requirements](/docs/reports/#pdf-export) or use the Markdown download. Older releases use a different PDF renderer and may show raw Markdown tables.
 
-## PDF report tables look broken (raw pipe characters and dashes)
+## Can I trust every news or exposure result?
 
-This is a known limitation of the PDF conversion path, not a rendering bug in your PDF viewer — see [Reports](/docs/reports/#pdf-conversion-is-a-simple-literal-translation--not-full-markdown-rendering). Use the Markdown report or the web UI's in-browser HTML view if you need properly formatted tables.
+Check the original sources. The [news module](/docs/module-news/) can produce placeholder articles if its library is missing. [Threat intelligence](/docs/module-threat-intel/) can include inferred matches, and infrastructure may be shared by unrelated organizations. Verify any finding before acting on it.
 
-## Do I need any API keys to get useful results?
+## Where can I report a problem?
 
-No. WHOIS, certificate transparency, passive DNS, DNS enumeration, subdomain discovery, port scanning, PhoneBook.cz leak checks, Wikidata/news acquisition discovery, dnstwist-based typosquat generation, and the entire keyless side of Extended Attack Surface (ASN/netblock discovery, cloud-IP tagging) all work with zero configuration. API keys unlock *additional* sources layered on top — see [Configuration & API Keys](/docs/configuration/) for exactly what each one adds.
-
-## Where do I report a bug or ask something not covered here?
-
-Open an issue on [GitHub](https://github.com/seedon198/Farsight/issues). For security vulnerabilities specifically, see `.github/SECURITY.md` in the repository rather than filing a public issue.
+[Open a GitHub issue](https://github.com/seedon198/Farsight/issues/new/choose) with the version, steps to reproduce and redacted error details. For vulnerabilities, use the [private reporting process](https://github.com/seedon198/Farsight/security/policy).

@@ -1,14 +1,14 @@
-## What does this PR do?
+## What changed and why?
 
-<!-- One or two sentences on the change and why it's needed. -->
+<!-- Describe the change and link any relevant issues. -->
 
-## How was this tested?
+## How did you test it?
 
-<!-- e.g. "ran pytest tests/ -v, all pass"; "ran a real scan against example.com before/after"; "clicked through the web UI change in a browser" -->
+<!-- Include commands and results. For visual changes, add screenshots using the bundled demo data. -->
 
 ## Checklist
 
-- [ ] `ruff format farsight/ tests/` and `ruff check farsight/ tests/` pass
-- [ ] `pytest tests/ -v` passes
-- [ ] Tests added/updated for the behavior changed (if applicable)
-- [ ] Targeted at `dev`, not `main`
+- [ ] This pull request targets `dev`.
+- [ ] I added or updated tests and docs where applicable.
+- [ ] I ran the relevant [checks](https://github.com/seedon198/Farsight/blob/main/CONTRIBUTING.md) for Python, the dashboard or the website.
+- [ ] I removed secrets and private assessment data from the changes and attachments.

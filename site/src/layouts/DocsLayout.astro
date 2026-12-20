@@ -1,7 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -24,42 +23,36 @@ const bySection = sectionOrder
 
 <BaseLayout title={`${title} — Farsight Docs`} description={description}>
   <link rel="stylesheet" href="/vendor/asciinema-player/asciinema-player.css" />
-  <Header />
-  <div class="mx-auto flex max-w-6xl gap-8 px-6 py-10">
-    <aside class="hidden w-60 shrink-0 lg:block">
-      <nav class="brutal-border brutal-shadow-sm sticky top-20 bg-[var(--surface)] p-4">
-        {
-          bySection.map(({ section, items }) => (
-            <div class="mb-5 last:mb-0">
-              <p class="mb-2 font-display text-xs uppercase tracking-wide text-[var(--ink)] opacity-60">{section}</p>
-              <ul class="space-y-1">
-                {items.map((item) => (
-                  <li>
-                    <a
-                      href={`/docs/${item.id}/`}
-                      class={`block px-2 py-1 text-sm ${
-                        item.id === currentId
-                          ? 'surface-cta brutal-border font-display uppercase'
-                          : 'text-[var(--ink)] hover:underline'
-                      }`}
-                    >
-                      {item.data.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+  <div class="wrap docs">
+    <aside>
+      <details open>
+        <summary class="label">Documentation</summary>
+        <nav aria-label="Documentation">
+          {bySection.map(({ section, items }) => (
+            <div>
+              <p class="label">{section}</p>
+              {items.map(({ id, data }) => (
+                <a href={id === 'getting-started' ? '/docs/' : `/docs/${id}/`}
+                  aria-current={id === currentId ? 'page' : undefined}>{data.title}</a>
+              ))}
             </div>
-          ))
-        }
-      </nav>
+          ))}
+        </nav>
+      </details>
     </aside>
-    <article class="prose-docs min-w-0 flex-1">
-      <h1 class="mb-2 font-display text-3xl uppercase text-[var(--ink)]">{title}</h1>
-      <p class="mb-8 text-[var(--ink)] opacity-70">{description}</p>
+    <article class="prose">
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
       <slot />
     </article>
   </div>
-  <Footer />
+  <script>
+    const nav = document.querySelector('aside details')!;
+    const wide = matchMedia('(min-width: 960px)');
+    const adapt = () => nav.toggleAttribute('open', wide.matches);
+    adapt();
+    wide.addEventListener('change', adapt);
+  </script>
   <script src="/vendor/asciinema-player/asciinema-player.min.js" is:inline></script>
   <script is:inline>
     document.querySelectorAll('.cast-player').forEach((el) => {
@@ -75,3 +68,32 @@ const bySection = sectionOrder
     });
   </script>
 </BaseLayout>
+
+<style>
+  .docs { padding-block: 3rem 6rem; display: grid; grid-template-columns: 16rem minmax(0, 51rem); gap: 6%; }
+  details { position: sticky; top: 2rem; max-height: calc(100vh - 4rem); overflow: auto; }
+  summary { display: none; }
+  nav > div { margin-bottom: 1.5rem; }
+  nav p { margin-bottom: .45rem; }
+  nav a { display: block; padding: .28rem .75rem; border-left: 1px solid var(--line); font-size: .94rem; text-decoration: none; }
+  nav [aria-current] { border-color: var(--signal); background: var(--ink); color: var(--signal); }
+  .prose { min-width: 0; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(2.8rem, 5vw, 4.8rem); }
+  .lede { color: var(--stone); font-size: 1.25rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  .prose :global(h2) { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-top: 3rem; }
+  .prose :global(h3) { margin-top: 2rem; }
+  .prose :global(p), .prose :global(li) { margin-block: .8rem; }
+  .prose :global(blockquote) { border-left: 2px solid var(--signal); margin-inline: 0; padding-left: 1rem; }
+  .prose :global(pre), .prose :global(table) { display: block; overflow: auto; font-size: .9rem; margin-block: 1.5rem; }
+  .prose :global(pre) { padding: 1.25rem; border: 1px solid var(--line); }
+  .prose :global(:not(pre) > code) { font-size: .88em; background: var(--ink); padding: .1em .25em; }
+  .prose :global(table) { border-collapse: collapse; }
+  .prose :global(th), .prose :global(td) { min-width: 8rem; padding: .75rem; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+  .prose :global(th) { font: 500 .8rem var(--mono); color: var(--stone); background: var(--ink); }
+  .prose :global(img), .prose :global(.cast-player) { margin-block: 1.5rem; }
+  @media (max-width: 959px) {
+    .docs { display: block; padding-top: 1.5rem; }
+    details { position: static; max-height: none; margin-bottom: 2rem; }
+    summary { display: list-item; cursor: pointer; padding-block: 1rem; color: var(--signal); border-block: 1px solid var(--line); }
+  }
+</style>
