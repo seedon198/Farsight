@@ -76,7 +76,7 @@ def web(
         )
 
     url = f"http://{host}:{port}"
-    typer.secho(f"Starting FARSIGHT web UI at {url}", fg=typer.colors.BRIGHT_GREEN)
+    typer.secho(f"Starting FARSIGHT web UI at {url}", fg=(255, 90, 31))
 
     if open_browser:
         webbrowser.open(url)

@@ -11,34 +11,36 @@
     {
       selector: "node",
       style: {
-        "background-color": "#1c6fd0",
+        "background-color": "#5aa9f0",
         label: "data(label)",
         "font-size": 7,
-        color: "#111111",
-        "text-outline-width": 0,
+        color: "#ede9e1",
+        "text-outline-width": 2,
+        "text-outline-color": "#000000",
+        "font-family": "IBM Plex Mono, monospace",
         width: 12,
         height: 12,
         "border-width": 2,
-        "border-color": "#111111",
+        "border-color": "#000000",
       },
     },
     {
       selector: 'node[kind = "root"]',
-      style: { "background-color": "#1f9d55", width: 28, height: 28, "font-size": 11, "border-width": 3 },
+      style: { "background-color": "#ff5a1f", width: 28, height: 28, "font-size": 11, "border-width": 3 },
     },
-    { selector: 'node[kind = "subdomain"]', style: { "background-color": "#1c6fd0" } },
-    { selector: 'node[kind = "related"]', style: { "background-color": "#8892a0" } },
+    { selector: 'node[kind = "subdomain"]', style: { "background-color": "#5aa9f0" } },
+    { selector: 'node[kind = "related"]', style: { "background-color": "#a39c90" } },
     {
       selector: 'node[kind = "typosquat-high"]',
-      style: { "background-color": "#ff3b30" },
+      style: { "background-color": "#f2555a" },
     },
     {
       selector: 'node[kind = "typosquat-med"]',
-      style: { "background-color": "#ffd400" },
+      style: { "background-color": "#f2b33d" },
     },
     {
       selector: "edge",
-      style: { "line-color": "#111111", width: 1, "curve-style": "haystack" },
+      style: { "line-color": "#a39c90", width: 1, "curve-style": "haystack" },
     },
   ];
 

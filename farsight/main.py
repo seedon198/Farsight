@@ -18,14 +18,14 @@ for _stream in (sys.stdout, sys.stderr):
         _stream.reconfigure(encoding="utf-8", errors="replace")
 
 app = typer.Typer(
-    help="FARSIGHT - CLI-Based Recon and Threat Intelligence Framework",
+    help="Farsight by HexGuard Security - Reconnaissance and threat intelligence",
     add_completion=True,
 )
 
 
 @app.callback()
 def callback():
-    """FARSIGHT CLI-Based Recon and Threat Intelligence Framework."""
+    """Farsight command-line interface."""
     pass
 
 

@@ -831,10 +831,9 @@ def scan(
             "attack_surface",
         }
 
-    # Professional colorful output without emojis
     typer.secho(
-        "FARSIGHT Reconnaissance and Threat Intelligence Framework",
-        fg=typer.colors.BRIGHT_BLUE,
+        "FARSIGHT by HexGuard Security",
+        fg=(255, 90, 31),
         bold=True,
     )
     typer.secho("Scan initiated against: ", nl=False)

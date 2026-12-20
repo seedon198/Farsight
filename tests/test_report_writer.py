@@ -35,7 +35,7 @@ def test_generate_report_writes_markdown_file(report_writer, tmp_path):
     assert "Example Registrar" in content
 
 
-@pytest.mark.skipif(not PDF_SUPPORT, reason="reportlab not installed")
+@pytest.mark.skipif(not PDF_SUPPORT, reason="Playwright not installed")
 def test_convert_to_pdf_handles_special_characters_without_crashing(
     report_writer, tmp_path
 ):
@@ -58,7 +58,7 @@ def test_convert_to_pdf_handles_special_characters_without_crashing(
     assert pdf_path.read_bytes().startswith(b"%PDF")
 
 
-@pytest.mark.skipif(not PDF_SUPPORT, reason="reportlab not installed")
+@pytest.mark.skipif(not PDF_SUPPORT, reason="Playwright not installed")
 def test_convert_to_pdf_missing_file_returns_none(report_writer, tmp_path):
     missing = tmp_path / "does_not_exist.md"
     assert report_writer.convert_to_pdf(missing) is None
@@ -68,3 +68,14 @@ def test_render_org_section_handles_empty_results(report_writer):
     section = report_writer._render_org_section({})
     assert "No related domains discovered." in section
     assert "No certificate transparency data available." in section
+
+
+def test_print_cover_has_offline_artwork_and_readable_tables(report_writer):
+    html = report_writer._render_pdf_html(
+        "# FARSIGHT Reconnaissance Report\n\n---\n\n"
+        "## Summary\n\n| Field | Value |\n| --- | --- |\n| Name | Example |"
+    )
+    cover, body = html.split('<div class="toc-page">')
+    assert "<svg" in cover
+    assert "@import" not in html and "url(" not in html
+    assert "<table>" in body and "<td>Example</td>" in body
