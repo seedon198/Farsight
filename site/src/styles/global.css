@@ -15,6 +15,9 @@
   --mono: 'IBM Plex Mono', monospace;
   --display: 'Archivo Variable', Impact, sans-serif;
   --gutter: clamp(1.25rem, 5vw, 5rem);
+  --bar-height: clamp(4rem, 5.5vw, 4.75rem);
+  --section-space: clamp(3.5rem, 7vw, 6rem);
+  scroll-padding-top: calc(var(--bar-height) + 1px);
 }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--bone); background: var(--page-bg); font: 1.05rem/1.6 'IBM Plex Sans', sans-serif; }
@@ -35,7 +38,7 @@ h1, h2, h3 {
   letter-spacing: -.02em;
 }
 h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
-.section { padding-block: clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--line); }
+.section { padding-block: var(--section-space); border-top: 1px solid var(--line); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
 .section-heading a { font: 500 .9rem/1.8 var(--mono); text-decoration: none; }
 .section-heading span { color: var(--signal); }
@@ -51,7 +54,6 @@ h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
 button { cursor: pointer; color: inherit; font: inherit; background: none; border: none; }
 code, pre { font-family: var(--mono); }
 
-.home { --bar-height: clamp(4rem, 5.5vw, 4.75rem); scroll-padding-top: calc(var(--bar-height) + 1px); }
 @media (prefers-reduced-motion: no-preference) {
   .home { scroll-behavior: smooth; }
   .home .arriving { animation: rise .55s cubic-bezier(.2,.75,.3,1) var(--delay, 0s) backwards; }

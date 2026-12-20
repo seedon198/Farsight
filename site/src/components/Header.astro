@@ -9,28 +9,23 @@ const sections = [
   ['contributors', 'Contributors'],
 ];
 ---
-<header class:list={[{ landing: home }]}>
+<header>
   <div class="wrap">
     <a href={home ? '#main' : '/'}><img class="logo" src="/assets/logo.svg" alt="Farsight home" /></a>
-    {home && (
-      <button hidden type="button" aria-controls="navigation" aria-expanded="false">
-        Menu <span aria-hidden="true"></span>
-      </button>
-    )}
+    <button hidden type="button" aria-controls="navigation" aria-expanded="false">
+      Menu <span aria-hidden="true"></span>
+    </button>
     <nav id="navigation" aria-label="Main">
-      {home ? sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>) : (
-        <>
-          <a class="desktop" href="/#dashboard">Dashboard</a>
-          <a class="desktop" href="/#talks">Talks</a>
-        </>
-      )}
+      {sections.map(([id, label]) => (
+        <a class="section-link" href={`${home ? '' : '/'}#${id}`}>{label}</a>
+      ))}
       <a href="/docs/" aria-current={docs ? 'location' : undefined}>Docs</a>
       <a href="https://github.com/seedon198/Farsight">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>
 <script>
-  const header = document.querySelector<HTMLElement>('header.landing');
+  const header = document.querySelector<HTMLElement>('body > header');
   if (header) {
     const toggle = header.querySelector('button')!;
     const nav = header.querySelector('nav')!;
@@ -55,7 +50,7 @@ const sections = [
     });
     matchMedia('(max-width: 62rem)').addEventListener('change', () => setMenu(false));
 
-    const sections = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'), link => ({
+    const sections = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a.section-link[href^="#"]'), link => ({
       link, target: document.querySelector(link.hash)!,
     }));
     let frame = 0;
@@ -80,14 +75,14 @@ const sections = [
   }
 </script>
 <style>
-  header { border-bottom: 1px solid var(--line); }
-  .landing {
+  header {
     position: sticky;
     top: 0;
     z-index: 5;
     background: var(--page-bg);
+    border-bottom: 1px solid var(--line);
   }
-  .landing::after {
+  header::after {
     content: '';
     position: absolute;
     inset: auto 0 -1px;
@@ -97,7 +92,7 @@ const sections = [
     transform-origin: left;
   }
   .wrap, nav { display: flex; align-items: center; justify-content: space-between; }
-  .wrap { height: var(--bar-height, clamp(4.25rem, 6vw, 5.25rem)); }
+  .wrap { height: var(--bar-height); }
   nav, button { font: 500 .875rem var(--mono); }
   nav { gap: clamp(1rem, 2.25vw, 2.5rem); }
   a { text-decoration: none; }
@@ -132,13 +127,13 @@ const sections = [
     }
     button:not([hidden]) + nav a { border-top: 1px solid var(--line); padding-block: 1rem; }
     button:not([hidden])[aria-expanded="false"] + nav { display: none; }
-    button[hidden] + nav a[href^="#"] { display: none; }
+    button[hidden] + nav .section-link { display: none; }
     @media (prefers-reduced-motion: no-preference) {
       button span::before, button span::after { transition: transform .18s; }
       button[aria-expanded="true"] + nav { animation: unfold .2s ease-out; }
       @keyframes unfold { from { opacity: .4; transform: translateY(-.5rem); } }
     }
   }
-  @media (max-width: 680px) { .desktop { display: none; } nav { font-size: .8rem; } }
-  @media (prefers-reduced-motion: reduce) { .landing::after { display: none; } }
+  @media (max-width: 680px) { nav { font-size: .8rem; } }
+  @media (prefers-reduced-motion: reduce) { header::after { display: none; } }
 </style>

@@ -70,14 +70,20 @@ const bySection = sectionOrder
 </BaseLayout>
 
 <style>
-  .docs { padding-block: 3rem 6rem; display: grid; grid-template-columns: 16rem minmax(0, 51rem); gap: 6%; }
-  details { position: sticky; top: 2rem; max-height: calc(100vh - 4rem); overflow: auto; }
+  .docs { padding-block: 3rem var(--section-space); display: grid; grid-template-columns: 16rem minmax(0, 51rem); gap: 6%; }
+  details {
+    position: sticky;
+    top: calc(var(--bar-height) + 2rem);
+    max-height: calc(100dvh - var(--bar-height) - 4rem);
+    overflow: auto;
+  }
   summary { display: none; }
-  nav > div { margin-bottom: 1.5rem; }
+  nav > div + div { margin-top: 1.5rem; }
   nav p { margin-bottom: .45rem; }
   nav a { display: block; padding: .28rem .75rem; border-left: 1px solid var(--line); font-size: .94rem; text-decoration: none; }
   nav [aria-current] { border-color: var(--signal); background: var(--ink); color: var(--signal); }
   .prose { min-width: 0; overflow-wrap: anywhere; }
+  .prose :global([id]) { scroll-margin-top: 1rem; }
   h1 { font-size: clamp(2.8rem, 5vw, 4.8rem); }
   .lede { color: var(--stone); font-size: 1.25rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
   .prose :global(h2) { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-top: 3rem; }
@@ -91,6 +97,11 @@ const bySection = sectionOrder
   .prose :global(th), .prose :global(td) { min-width: 8rem; padding: .75rem; text-align: left; vertical-align: top; border: 1px solid var(--line); }
   .prose :global(th) { font: 500 .8rem var(--mono); color: var(--stone); background: var(--ink); }
   .prose :global(img), .prose :global(.cast-player) { margin-block: 1.5rem; }
+  .prose > :global(:last-child) { margin-bottom: 0; }
+  @media (min-width: 960px) and (max-height: 820px) {
+    nav > div + div { margin-top: .8rem; }
+    nav a { padding-block: .2rem; }
+  }
   @media (max-width: 959px) {
     .docs { display: block; padding-top: 1.5rem; }
     details { position: static; max-height: none; margin-bottom: 2rem; }

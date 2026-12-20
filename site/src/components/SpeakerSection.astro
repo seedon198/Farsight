@@ -87,10 +87,11 @@ const people = [
   }
   @media (max-width: 68rem) {
     ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    li { margin-bottom: 1.5rem; }
+    li:nth-child(n+4) { margin-top: 1.5rem; }
     h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
   }
   @media (max-width: 38rem) {
     ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    li:nth-child(n+3) { margin-top: 1.5rem; }
   }
 </style>
